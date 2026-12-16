@@ -52,8 +52,15 @@ print(receipt["calls"], receipt["work"])
 
 Inspect each hit and resolve the relevant imports. Once you have reviewed
 the replacement text, `index.edit(receipt, {path: text})` checks the
-entire search again, including files that had zero hits. Starting a batch retires the session’s other edit tokens while retaining its saved values. A conflict requires a new plan. Writes are atomic per file. A conflict partway
+entire search again, including files that had zero hits. Starting a batch
+retires the session’s other edit tokens while retaining its saved values.
+A conflict requires a new plan. Writes are atomic per file. A conflict partway
 through a multi-file edit can leave earlier files changed.
+
+For a [read-only rename proposal](docs/api.md#preview-a-lexical-rename),
+use `fresh_rename_plan`. It changes Python name tokens in the proposed text,
+preserves comments and flags string mentions and possible name collisions.
+Review the full replacements and test the package after applying them.
 
 ## Connect an agent
 
@@ -69,6 +76,7 @@ are included. For a headless process, pipe newline-delimited JSON to
 {"op":"inspect","name":"paths"}
 {"op":"get","name":"paths"}
 {"op":"callers","symbol":"old_rate"}
+{"op":"rename_plan","old":"old_rate","new":"new_rate","pattern":"clients/**/*.py"}
 ```
 
 | Evidence | How the workspace treats it |

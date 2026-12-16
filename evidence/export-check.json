@@ -1,0 +1,25 @@
+{
+  "commit": "a54fa18cd4c8be04382216eb026ec686fda69e3d",
+  "export_lines": {
+    "more_itertools/recipes.py": [
+      56
+    ]
+  },
+  "lexical": {
+    "error": "AttributeError",
+    "ok": false,
+    "stage": "import"
+  },
+  "lexical_digest": "524889ad259b2ec8c4d6d83684b9cf9432a2da3f8c3d9db5d809086d635ac523",
+  "original": {
+    "ok": true,
+    "stage": "passed"
+  },
+  "reviewed": {
+    "ok": true,
+    "stage": "passed"
+  },
+  "reviewed_digest": "680372f4a11f1a9077405b4d03389406c1ffe009cbcd838bd1be1f94c1aaddf9",
+  "source": "1b5d6638cae3e820c52f0b72fe0bfeb2f9b07c8f16b10c98aa6387717baca455",
+  "task": "more-itertools--more-itertools"
+}

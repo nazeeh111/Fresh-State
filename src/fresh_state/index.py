@@ -88,6 +88,9 @@ class CallIndex:
 def dispatch(workspace, op, **fields):
     if op == "edit":
         return submit(workspace, **fields)
+    if op == "rename_plan":
+        from .rename import propose
+        return propose(workspace, **fields)
     if op == "callers":
         return CallIndex(workspace, fields["symbol"], fields.get("pattern", "**/*.py")).get(
             refresh=fields.get("refresh", True))

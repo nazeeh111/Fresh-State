@@ -19,6 +19,9 @@ and [tools protocol](https://modelcontextprotocol.io/specification/2025-11-25/se
 
 * `fresh_run` saves analysis code. Use `read`, `glob`, pure helpers and assignments.
 * `fresh_callers` locates a symbol in Python calls and returns one token map for a guarded edit.
+* `fresh_rename_plan` previews changes to Python name tokens. It flags
+  possible conflicts and strings to review. [Preview semantics](api.md#preview-a-lexical-rename)
+  describe what still requires inspection and testing.
 * `fresh_compact` lists names and checked states. Reconnect with the original root
   and session to recover after compaction or process loss.
 * `fresh_inspect` diagnoses a single binding. `fresh_history` returns earlier observations.
@@ -27,7 +30,8 @@ and [tools protocol](https://modelcontextprotocol.io/specification/2025-11-25/se
 Source editing is off by default. To enable it, append `--allow-edits` to the
 MCP server arguments. Inspect the proposed replacement and follow the host's
 approval policy. Call `fresh_edit` once with a token map and a change map as
-described in [the API](api.md). Starting a validated edit retires the session’s other edit tokens. After a conflict, re-read affected files
+described in [the API](api.md). Starting a validated edit retires the
+session’s other edit tokens. After a conflict, re-read affected files
 and form a new plan. Files changed outside this tool do not have its guards.
 Use `fresh-state serve` for the complete headless JSONL interface, including
 fork and record. It accepts explicit edit requests by design.

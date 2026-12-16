@@ -27,6 +27,10 @@ def definitions(allow_edits):
         tool("callers", "Index call lines by Python name, checking file membership and source bytes. "
              "Returns paths, line numbers, per-file work and the complete edit token map.",
              schema({"symbol": STRING, "pattern": STRING, "refresh": BOOL}, "symbol")),
+        tool("rename_plan", "Preview a lexical Python rename without writing source. Changes every "
+             "matching name token in the pattern. Review full replacement texts, possible string exports "
+             "and existing target names. Only an explicit fresh_edit can apply the proposal.",
+             schema({"old": STRING, "new": STRING, "pattern": STRING}, "old", "new")),
         tool("compact", "List saved computations, dependencies and evidence states after a context reset.",
              schema({})),
         tool("inspect", "Check a saved name without recomputing it.", schema({"name": STRING}, "name")),

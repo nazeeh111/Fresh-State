@@ -30,7 +30,7 @@ print(receipt["value"].keys())
 
 `fresh-state serve` reads newline-delimited JSON. One response arrives for
 each line with either `ok` and `result`, or `ok=false`, `error` and `detail`.
-The Python method `Workspace.request(op, **fields)` accepts the fields in the table. The client-level `callers` operation uses the separate `CallIndex` API below.
+The Python method `Workspace.request(op, **fields)` accepts the fields in the table. The client operations `callers` and `rename_plan` use the separate APIs below.
 Python exceptions propagate through this method.
 
 | Operation | Fields | Result |
@@ -99,6 +99,46 @@ a query fail. The query refuses unparsable input. A path deletion removes it
 from the next result. Its previous binding can remain in the local store.
 The index normalizes identifiers with NFKC, matching Python syntax.
 Static call names alone cannot distinguish two imports with the same name.
+
+## Preview a lexical rename
+
+Use `fresh_rename_plan` in MCP, `rename_plan` over JSONL or the Python
+function below. A plan changes whole Python name tokens in the files
+matching the pattern. It leaves comments and ordinary string tokens
+alone. The tool reads source and updates private analysis state. It
+writes no project source. Its `work` field refers to the call index.
+Planning also reads and tokenizes every matching file to find imports,
+definitions, assignments and other references.
+
+```python
+from fresh_state import Workspace
+from fresh_state.rename import propose
+
+ws = Workspace(".", "migration")
+plan = propose(ws, "old_rate", "new_rate", "clients/**/*.py")
+print(plan["counts"])
+print(plan["existing_target"], plan["string_mentions"], plan["exports"])
+for path, change in plan["changes"].items():
+    print(path, change["text"])
+```
+
+Inspect the proposal for shadowed names, aliases and dynamic access.
+`existing_target` lists matching new identifiers already present.
+`string_mentions` lists opening line numbers of string tokens that
+mention the old spelling. `exports` reports direct matches in top-level
+`__all__` list or tuple literals. Resolve these before using a plan.
+A package can fail to import after an exact rename that preserves an old
+export string. Dynamic exports require project-specific analysis.
+These are review hints. They cannot prove the rename works.
+The planner rejects soft keywords and a detected old name left in an
+expression inside a compound token. This can happen in f-strings on
+older Python versions. A parser error or refusal leaves source untouched.
+
+If the reviewed result is appropriate, pass just `tokens` and `changes`
+to the explicit edit operation, or call
+`submit(ws, tokens=plan["tokens"], changes=plan["changes"])` in Python.
+A newly matching file or a change to any indexed file invalidates the proposal.
+Check behavior in a new process after applying a migration.
 
 ## Supported Python
 

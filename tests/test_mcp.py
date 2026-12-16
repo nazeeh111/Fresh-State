@@ -29,7 +29,13 @@ class MCP(unittest.TestCase):
     def test_mcp_read_only(self):
         self.assertIn("error", self.rpc("tools/list"))
         self.start()
-        self.assertEqual(len(self.rpc("tools/list")["result"]["tools"]), 6)
+        self.assertEqual(len(self.rpc("tools/list")["result"]["tools"]), 7)
+        (self.root / "data.py").write_text("old() # old")
+        proposal = self.call("rename_plan", old="old", new="new")["result"]
+        self.assertFalse(proposal["isError"])
+        proposed = json.loads(proposal["content"][0]["text"])
+        self.assertEqual(proposed["changes"]["data.py"]["text"], "new() # old")
+        self.assertEqual((self.root / "data.py").read_text(), "old() # old")
         self.assertFalse(self.call("run", code="x=3")["result"]["isError"])
         self.assertIn("error", self.call("edit", tokens={}, changes={}))
         self.assertIn("error", self.call("get", name="x", refresh="false"))
