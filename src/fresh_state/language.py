@@ -12,7 +12,7 @@ import json
 import math
 import re
 import statistics
-from types import SimpleNamespace
+from types import BuiltinFunctionType, FunctionType, SimpleNamespace
 
 from .files import Unsafe, canonical, digest
 
@@ -139,6 +139,13 @@ class Names(dict):
         raise KeyError(name)
 
 
+def stable_export(obj):
+    if type(obj) is tuple:
+        return all(stable_export(v) for v in obj)
+    return type(obj) in (str, float, bool, int, type(None), FunctionType,
+                         BuiltinFunctionType, SimpleNamespace)
+
+
 class Language:
     def __init__(self, engine):
         self.engine = engine
@@ -174,7 +181,10 @@ class Language:
                 simple(stmt)
             scope = Names(self, external=False)
             exec(checked(module), scope)
-            return SimpleNamespace(**{k: v for k, v in scope.items() if not k.startswith("_")})
+            exports = {k: v for k, v in scope.items() if not k.startswith("_")}
+            if not all(stable_export(v) for v in exports.values()):
+                raise Unsafe("mutable module state is unsupported. Bind data in a session instead")
+            return SimpleNamespace(**exports)
         finally:
             self.loading.remove(name)
 

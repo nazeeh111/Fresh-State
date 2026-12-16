@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import fnmatch
+from functools import cache
 import hashlib
 import json
 import os
@@ -38,6 +39,23 @@ def parts(name: str) -> list[str]:
     if type(name) is not str or not all(map(visible, name.split("/"))):
         raise Unsafe("expected a visible project-relative path")
     return name.split("/")
+
+
+def matches(path, pattern):
+    """Predict whether a newly created visible file enters the prior query."""
+    names, tokens = parts(path), parts(pattern)
+
+    @cache
+    def visit(i, j):
+        if j == len(tokens):
+            return i == len(names)
+        if i == len(names):
+            return False
+        if tokens[j] == "**":
+            return (j == len(tokens) - 1 or visit(i, j + 1) or visit(i + 1, j))
+        return fnmatch.fnmatchcase(names[i], tokens[j]) and visit(i + 1, j + 1)
+
+    return visit(0, 0)
 
 
 DIR = os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW

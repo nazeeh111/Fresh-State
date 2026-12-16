@@ -7,7 +7,7 @@ import secrets
 from contextlib import contextmanager
 from time import perf_counter_ns
 
-from .files import Conflict, Unsafe, canonical, digest
+from .files import Conflict, Unsafe, canonical, digest, matches
 from .language import Language, MUTATORS, PURE, identifier, simple
 from .storage import decode, encode
 
@@ -211,6 +211,13 @@ class Engine:
             self.archive(name)
         # A mutation is a new, non-replayable source. Bind every overlapping root
         # to the external inputs of both the old roots and the mutation arguments.
+        if method == "setitem":
+            target[args[0]] = args[1]
+        else:
+            getattr(target, method)(*args, **kwargs)
+        # Iterators and key functions can perform tracked reads inside the call.
+        # Capture the finished frame before committing any changes.
+        self.verify(self.frames[-1])
         for node in [self.nodes[n] for n in hits] + [self.frames[-1]]:
             for k, v in node["inputs"].items():
                 merge(combined["inputs"], k, v)
@@ -218,10 +225,6 @@ class Engine:
                 if k not in hits:
                     merge(combined["edges"], k, v)
         self.verify(combined)
-        if method == "setitem":
-            target[args[0]] = args[1]
-        else:
-            getattr(target, method)(*args, **kwargs)
         encode(self.values)
         for name in hits:
             self.nodes[name] = dict(kind="manual", rev=self.bump(), **copy.deepcopy(combined))
@@ -309,6 +312,17 @@ class Engine:
                     continue
                 raise Conflict("target already exists: " + path)
 
+        # Only advance sets by the exact planned paths. Adopting the new
+        # listing on disk would bless concurrent additions too.
+        listings = {}
+        if any(c["before"] is None for c in changes.values()):
+            for key, value in expected.items():
+                if key.startswith("glob:"):
+                    listing = self.files.glob(key[5:])
+                    if digest(canonical(listing)) != value:
+                        raise Conflict("listing changed before edit")
+                    listings[key] = set(listing)
+
         def validate():
             for key, v in expected.items():
                 if self.files.fingerprint(key) != v:
@@ -318,6 +332,11 @@ class Engine:
             for path, change in changes.items():
                 done[path] = self.files.replace(path, change["before"], change["text"], validate)
                 expected["file:" + path] = done[path]
+                if change["before"] is None:
+                    for key, names in listings.items():
+                        if matches(path, key[5:]):
+                            names.add(path)
+                            expected[key] = digest(canonical(sorted(names)))
             validate()
         except (OSError, Unsafe, Conflict) as exc:
             raise Conflict(f"{exc}. Files already written: {list(done)}") from exc
