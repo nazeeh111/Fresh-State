@@ -22,6 +22,8 @@ before and after migration.
 
 ## Agent interface
 
+[Connect a coding agent over MCP](docs/agents.md) or use the headless protocol below.
+
 Run `fresh-state serve --root PATH --session review` in a trusted checkout.
 Send one JSON object per line. Use `fresh-state request` for one-shot calls.
 Reopen the same session after losing context. Keep the original receipt for edits.

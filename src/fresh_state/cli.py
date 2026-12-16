@@ -20,14 +20,18 @@ def handle(workspace, line):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["demo", "serve", "request"], default="serve", nargs="?")
+    parser.add_argument("mode", choices=["demo", "serve", "request", "mcp"], default="serve", nargs="?")
     parser.add_argument("--root", default=".")
     parser.add_argument("--session", default="main")
+    parser.add_argument("--allow-edits", action="store_true", help="expose the MCP edit tool")
     args = parser.parse_args()
     if args.mode == "demo":
         print(json.dumps(demo(), indent=2))
         return
     workspace = Workspace(args.root, args.session)
+    if args.mode == "mcp":
+        from .mcp import Server, serve
+        return serve(Server(workspace, args.allow_edits), sys.stdin, sys.stdout)
     if args.mode == "request":
         reply = handle(workspace, sys.stdin.read())
         print(json.dumps(reply, allow_nan=False))
