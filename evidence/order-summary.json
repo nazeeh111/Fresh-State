@@ -1,0 +1,4028 @@
+{
+  "groups": {
+    "QWEN/all/0": {
+      "first_position": 28,
+      "paired": {
+        "delta": [
+          0.6875,
+          0.5416666666666666,
+          0.8125
+        ],
+        "discordant_repos": 21,
+        "losses": 0,
+        "wins": 33
+      },
+      "selective": {
+        "calls": 1.625,
+        "completion": [
+          0.6875,
+          0.5416666666666666,
+          0.8125
+        ],
+        "equal": 3,
+        "failed_preservation": 15,
+        "harmful": 0,
+        "interventions": 24,
+        "median_tools": 0.9829362705,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 33,
+        "recomputed": 51,
+        "retries": 24,
+        "retry_successes": 18,
+        "serial": [
+          54.87524107195833,
+          34.099798559810424,
+          80.63310703268175
+        ],
+        "tokens": [
+          187.625,
+          172.375,
+          204.79166666666666
+        ],
+        "tools": [
+          2.5666130996041665,
+          1.4025502283015627,
+          3.921339431725
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 0
+      },
+      "unmanaged": {
+        "calls": 1.125,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 0,
+        "failed_preservation": 4,
+        "harmful": 30,
+        "interventions": 0,
+        "median_tools": 0.0168883325,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 0,
+        "passed": 0,
+        "recomputed": 0,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          39.49916556858333,
+          20.775711712460417,
+          63.82314855191927
+        ],
+        "tokens": [
+          130.0,
+          114.58333333333333,
+          146.91770833333322
+        ],
+        "tools": [
+          0.13371838441666667,
+          0.06833588239166667,
+          0.20589084111666664
+        ],
+        "wrong_edit": 48,
+        "wrong_use": 24,
+        "zero_reuse": 0
+      }
+    },
+    "QWEN/all/1": {
+      "first_position": 18,
+      "paired": {
+        "delta": [
+          0.7083333333333334,
+          0.5833333333333334,
+          0.8333333333333334
+        ],
+        "discordant_repos": 22,
+        "losses": 0,
+        "wins": 34
+      },
+      "selective": {
+        "calls": 1.5208333333333333,
+        "completion": [
+          0.7291666666666666,
+          0.6041666666666666,
+          0.8333333333333334
+        ],
+        "equal": 5,
+        "failed_preservation": 12,
+        "harmful": 0,
+        "interventions": 23,
+        "median_tools": 0.16426087550000001,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 25,
+        "passed": 35,
+        "recomputed": 52,
+        "retries": 23,
+        "retry_successes": 17,
+        "serial": [
+          19.597101923791666,
+          15.322035581920833,
+          24.444276254566667
+        ],
+        "tokens": [
+          174.5,
+          164.75,
+          187.5625
+        ],
+        "tools": [
+          0.3831481573125,
+          0.1985528151171875,
+          0.61235414808125
+        ],
+        "wrong_edit": 1,
+        "wrong_use": 0,
+        "zero_reuse": 2
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.020833333333333332,
+          0.0,
+          0.0625
+        ],
+        "equal": 3,
+        "failed_preservation": 4,
+        "harmful": 34,
+        "interventions": 0,
+        "median_tools": 0.0083233745,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 2,
+        "passed": 1,
+        "recomputed": 4,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.073255348812499,
+          6.414718787476563,
+          8.022455388797916
+        ],
+        "tokens": [
+          119.25,
+          113.375,
+          130.04166666666666
+        ],
+        "tools": [
+          0.023598322770833333,
+          0.011466521918229167,
+          0.039310525814062504
+        ],
+        "wrong_edit": 47,
+        "wrong_use": 23,
+        "zero_reuse": 2
+      }
+    },
+    "QWEN/all/2": {
+      "first_position": 30,
+      "paired": {
+        "delta": [
+          0.6666666666666666,
+          0.5208333333333334,
+          0.7916666666666666
+        ],
+        "discordant_repos": 21,
+        "losses": 0,
+        "wins": 32
+      },
+      "selective": {
+        "calls": 1.5208333333333333,
+        "completion": [
+          0.6875,
+          0.5625,
+          0.8125
+        ],
+        "equal": 7,
+        "failed_preservation": 14,
+        "harmful": 0,
+        "interventions": 23,
+        "median_tools": 0.1006534375,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 25,
+        "passed": 33,
+        "recomputed": 54,
+        "retries": 23,
+        "retry_successes": 18,
+        "serial": [
+          19.408676311604165,
+          15.076738100151562,
+          24.339206657235938
+        ],
+        "tokens": [
+          174.52083333333334,
+          165.18645833333335,
+          186.6875
+        ],
+        "tools": [
+          0.32597209539583333,
+          0.1603080030296875,
+          0.5325883414072914
+        ],
+        "wrong_edit": 1,
+        "wrong_use": 0,
+        "zero_reuse": 2
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.020833333333333332,
+          0.0,
+          0.0625
+        ],
+        "equal": 3,
+        "failed_preservation": 6,
+        "harmful": 28,
+        "interventions": 0,
+        "median_tools": 0.006855687,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 2,
+        "passed": 1,
+        "recomputed": 4,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.114776630416667,
+          6.589196711439583,
+          7.806199724573435
+        ],
+        "tokens": [
+          119.29166666666667,
+          113.58333333333333,
+          129.66666666666666
+        ],
+        "tools": [
+          0.018644977583333333,
+          0.0093622398265625,
+          0.029195038504166652
+        ],
+        "wrong_edit": 47,
+        "wrong_use": 23,
+        "zero_reuse": 2
+      }
+    },
+    "QWEN/all/3": {
+      "first_position": 16,
+      "paired": {
+        "delta": [
+          0.625,
+          0.4791666666666667,
+          0.7708333333333334
+        ],
+        "discordant_repos": 20,
+        "losses": 0,
+        "wins": 30
+      },
+      "selective": {
+        "calls": 1.5208333333333333,
+        "completion": [
+          0.6458333333333334,
+          0.5,
+          0.7708333333333334
+        ],
+        "equal": 6,
+        "failed_preservation": 16,
+        "harmful": 0,
+        "interventions": 23,
+        "median_tools": 0.10542035550000001,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 25,
+        "passed": 31,
+        "recomputed": 53,
+        "retries": 23,
+        "retry_successes": 18,
+        "serial": [
+          18.7626244533125,
+          14.465624444210938,
+          23.958496491068747
+        ],
+        "tokens": [
+          174.39583333333334,
+          164.875,
+          187.0625
+        ],
+        "tools": [
+          0.3606533325833334,
+          0.17003449060625003,
+          0.603778004633333
+        ],
+        "wrong_edit": 1,
+        "wrong_use": 0,
+        "zero_reuse": 2
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.020833333333333332,
+          0.0,
+          0.0625
+        ],
+        "equal": 3,
+        "failed_preservation": 4,
+        "harmful": 24,
+        "interventions": 0,
+        "median_tools": 0.0058890209999999995,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 2,
+        "passed": 1,
+        "recomputed": 4,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.084061007,
+          6.474575292471354,
+          7.8155050849375
+        ],
+        "tokens": [
+          119.16666666666667,
+          113.41666666666667,
+          129.75
+        ],
+        "tools": [
+          0.013063298583333334,
+          0.006034377569791667,
+          0.022924686204166662
+        ],
+        "wrong_edit": 47,
+        "wrong_use": 23,
+        "zero_reuse": 2
+      }
+    },
+    "QWEN/all/all": {
+      "first_position": 92,
+      "paired": {
+        "delta": [
+          0.671875,
+          0.578125,
+          0.7604166666666666
+        ],
+        "discordant_repos": 24,
+        "losses": 0,
+        "wins": 129
+      },
+      "selective": {
+        "calls": 1.546875,
+        "completion": [
+          0.6875,
+          0.59375,
+          0.7760416666666666
+        ],
+        "equal": 21,
+        "failed_preservation": 57,
+        "harmful": 0,
+        "interventions": 93,
+        "median_tools": 0.1715300005,
+        "n": 192,
+        "no_opportunity": 0,
+        "no_path_reuse": 99,
+        "passed": 132,
+        "recomputed": 210,
+        "retries": 93,
+        "retry_successes": 71,
+        "serial": [
+          28.16091094016667,
+          21.011540194527345,
+          36.06574499670649
+        ],
+        "tokens": [
+          177.76041666666666,
+          172.265625,
+          183.69283854166667
+        ],
+        "tools": [
+          0.9090966712239584,
+          0.5273789017279947,
+          1.3373877934121094
+        ],
+        "wrong_edit": 3,
+        "wrong_use": 0,
+        "zero_reuse": 6
+      },
+      "unmanaged": {
+        "calls": 1.0625,
+        "completion": [
+          0.015625,
+          0.0,
+          0.03125
+        ],
+        "equal": 9,
+        "failed_preservation": 18,
+        "harmful": 116,
+        "interventions": 0,
+        "median_tools": 0.0077175205,
+        "n": 192,
+        "no_opportunity": 0,
+        "no_path_reuse": 6,
+        "passed": 3,
+        "recomputed": 12,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          15.192814638703126,
+          10.520428519915235,
+          21.26098506077668
+        ],
+        "tokens": [
+          121.92708333333333,
+          116.77083333333333,
+          127.53125
+        ],
+        "tools": [
+          0.04725624583854166,
+          0.02910677612604167,
+          0.06635800385559892
+        ],
+        "wrong_edit": 189,
+        "wrong_use": 93,
+        "zero_reuse": 6
+      }
+    },
+    "QWEN/caller/0": {
+      "first_position": 14,
+      "paired": {
+        "delta": [
+          0.625,
+          0.4166666666666667,
+          0.7916666666666666
+        ],
+        "discordant_repos": 15,
+        "losses": 0,
+        "wins": 15
+      },
+      "selective": {
+        "calls": 1.125,
+        "completion": [
+          0.625,
+          0.4166666666666667,
+          0.7916666666666666
+        ],
+        "equal": 0,
+        "failed_preservation": 9,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.9829362705,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 15,
+        "recomputed": 24,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          42.547960885416664,
+          23.248912046025,
+          67.58058806322497
+        ],
+        "tokens": [
+          130.0,
+          114.58333333333333,
+          146.91770833333322
+        ],
+        "tools": [
+          3.18251370125,
+          1.3948401497760416,
+          5.5007356837343755
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 0
+      },
+      "unmanaged": {
+        "calls": 1.125,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 0,
+        "failed_preservation": 2,
+        "harmful": 15,
+        "interventions": 0,
+        "median_tools": 0.0168883325,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 0,
+        "passed": 0,
+        "recomputed": 0,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          39.489223809,
+          20.758876777732294,
+          63.820835702024944
+        ],
+        "tokens": [
+          130.0,
+          114.58333333333333,
+          146.91770833333322
+        ],
+        "tools": [
+          0.12377662483333333,
+          0.050190203318749994,
+          0.20815586989791662
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 24,
+        "zero_reuse": 0
+      }
+    },
+    "QWEN/caller/1": {
+      "first_position": 9,
+      "paired": {
+        "delta": [
+          0.7083333333333334,
+          0.5,
+          0.875
+        ],
+        "discordant_repos": 17,
+        "losses": 0,
+        "wins": 17
+      },
+      "selective": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.75,
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "equal": 1,
+        "failed_preservation": 6,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.15563645850000002,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 18,
+        "recomputed": 25,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.411948741500001,
+          6.703381912492708,
+          8.442920855596874
+        ],
+        "tokens": [
+          119.25,
+          113.375,
+          130.04166666666666
+        ],
+        "tools": [
+          0.36229171545833333,
+          0.1766659987104167,
+          0.5924843809916666
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.041666666666666664,
+          0.0,
+          0.125
+        ],
+        "equal": 1,
+        "failed_preservation": 2,
+        "harmful": 17,
+        "interventions": 0,
+        "median_tools": 0.0079080415,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 1,
+        "recomputed": 2,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.071015840166666,
+          6.413572169395834,
+          8.01770626606979
+        ],
+        "tokens": [
+          119.25,
+          113.375,
+          130.04166666666666
+        ],
+        "tools": [
+          0.021358814125,
+          0.011298700421875,
+          0.03337379470729164
+        ],
+        "wrong_edit": 23,
+        "wrong_use": 23,
+        "zero_reuse": 1
+      }
+    },
+    "QWEN/caller/2": {
+      "first_position": 15,
+      "paired": {
+        "delta": [
+          0.5833333333333334,
+          0.375,
+          0.7916666666666666
+        ],
+        "discordant_repos": 14,
+        "losses": 0,
+        "wins": 14
+      },
+      "selective": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.625,
+          0.4166666666666667,
+          0.7916666666666666
+        ],
+        "equal": 1,
+        "failed_preservation": 9,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.1006534375,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 15,
+        "recomputed": 25,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.387954793291667,
+          6.8015122512833335,
+          8.110008469167708
+        ],
+        "tokens": [
+          119.29166666666667,
+          113.58333333333333,
+          129.66666666666666
+        ],
+        "tools": [
+          0.2918231404583333,
+          0.142040678746875,
+          0.47732188897187494
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.041666666666666664,
+          0.0,
+          0.125
+        ],
+        "equal": 1,
+        "failed_preservation": 3,
+        "harmful": 14,
+        "interventions": 0,
+        "median_tools": 0.006490417,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 1,
+        "recomputed": 2,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.110410889291667,
+          6.586469607862499,
+          7.800955111926041
+        ],
+        "tokens": [
+          119.29166666666667,
+          113.58333333333333,
+          129.66666666666666
+        ],
+        "tools": [
+          0.014279236458333332,
+          0.0075062644,
+          0.022490554264583303
+        ],
+        "wrong_edit": 23,
+        "wrong_use": 23,
+        "zero_reuse": 1
+      }
+    },
+    "QWEN/caller/3": {
+      "first_position": 8,
+      "paired": {
+        "delta": [
+          0.5,
+          0.2916666666666667,
+          0.7083333333333334
+        ],
+        "discordant_repos": 12,
+        "losses": 0,
+        "wins": 12
+      },
+      "selective": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.5416666666666666,
+          0.3333333333333333,
+          0.75
+        ],
+        "equal": 1,
+        "failed_preservation": 11,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.08138583199999999,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 13,
+        "recomputed": 25,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.4028386421666665,
+          6.709499782165625,
+          8.218309538028123
+        ],
+        "tokens": [
+          119.16666666666667,
+          113.41666666666667,
+          129.75
+        ],
+        "tools": [
+          0.33184093375,
+          0.1643376454125,
+          0.5435483763833333
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.041666666666666664,
+          0.0,
+          0.125
+        ],
+        "equal": 1,
+        "failed_preservation": 2,
+        "harmful": 12,
+        "interventions": 0,
+        "median_tools": 0.004921666,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 1,
+        "recomputed": 2,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.0852644515,
+          6.474700172060417,
+          7.8181844793218715
+        ],
+        "tokens": [
+          119.16666666666667,
+          113.41666666666667,
+          129.75
+        ],
+        "tools": [
+          0.014266743083333333,
+          0.00522582445,
+          0.029193921542708307
+        ],
+        "wrong_edit": 23,
+        "wrong_use": 23,
+        "zero_reuse": 1
+      }
+    },
+    "QWEN/caller/all": {
+      "first_position": 46,
+      "paired": {
+        "delta": [
+          0.6041666666666666,
+          0.5208333333333334,
+          0.6875
+        ],
+        "discordant_repos": 24,
+        "losses": 0,
+        "wins": 58
+      },
+      "selective": {
+        "calls": 1.0625,
+        "completion": [
+          0.6354166666666666,
+          0.5520833333333334,
+          0.71875
+        ],
+        "equal": 3,
+        "failed_preservation": 35,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.15563645850000002,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 96,
+        "passed": 61,
+        "recomputed": 99,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          16.18767576559375,
+          11.377237319002864,
+          22.450625684625262
+        ],
+        "tokens": [
+          121.92708333333333,
+          116.77083333333333,
+          127.53125
+        ],
+        "tools": [
+          1.0421173727291666,
+          0.5322537317085938,
+          1.666462898180729
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 3
+      },
+      "unmanaged": {
+        "calls": 1.0625,
+        "completion": [
+          0.03125,
+          0.0,
+          0.0625
+        ],
+        "equal": 3,
+        "failed_preservation": 9,
+        "harmful": 58,
+        "interventions": 0,
+        "median_tools": 0.0078290005,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 3,
+        "passed": 3,
+        "recomputed": 6,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          15.188978747489584,
+          10.514401588959895,
+          21.261434145557022
+        ],
+        "tokens": [
+          121.92708333333333,
+          116.77083333333333,
+          127.53125
+        ],
+        "tools": [
+          0.043420354625,
+          0.023390188622135415,
+          0.06549893059531248
+        ],
+        "wrong_edit": 93,
+        "wrong_use": 93,
+        "zero_reuse": 3
+      }
+    },
+    "QWEN/concurrent/0": {
+      "first_position": 14,
+      "paired": {
+        "delta": [
+          0.75,
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "discordant_repos": 18,
+        "losses": 0,
+        "wins": 18
+      },
+      "selective": {
+        "calls": 2.125,
+        "completion": [
+          0.75,
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "equal": 3,
+        "failed_preservation": 6,
+        "harmful": 0,
+        "interventions": 24,
+        "median_tools": 0.893295041,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 0,
+        "passed": 18,
+        "recomputed": 27,
+        "retries": 24,
+        "retry_successes": 18,
+        "serial": [
+          67.2025212585,
+          44.051488204001046,
+          94.3533487034208
+        ],
+        "tokens": [
+          245.25,
+          230.16666666666666,
+          262.6677083333333
+        ],
+        "tools": [
+          1.9507124979583335,
+          1.0993127404,
+          2.9125624907291643
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 0
+      },
+      "unmanaged": {
+        "calls": 1.125,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 0,
+        "failed_preservation": 2,
+        "harmful": 15,
+        "interventions": 0,
+        "median_tools": 0.019990770499999998,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 0,
+        "passed": 0,
+        "recomputed": 0,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          39.50910732816667,
+          20.78979727333125,
+          63.82726883689374
+        ],
+        "tokens": [
+          130.0,
+          114.58333333333333,
+          146.91770833333322
+        ],
+        "tools": [
+          0.143660144,
+          0.05776259395208333,
+          0.24522004786562498
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 0,
+        "zero_reuse": 0
+      }
+    },
+    "QWEN/concurrent/1": {
+      "first_position": 9,
+      "paired": {
+        "delta": [
+          0.7083333333333334,
+          0.5,
+          0.875
+        ],
+        "discordant_repos": 17,
+        "losses": 0,
+        "wins": 17
+      },
+      "selective": {
+        "calls": 2.0,
+        "completion": [
+          0.7083333333333334,
+          0.5,
+          0.875
+        ],
+        "equal": 4,
+        "failed_preservation": 6,
+        "harmful": 0,
+        "interventions": 23,
+        "median_tools": 0.193707729,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 17,
+        "recomputed": 27,
+        "retries": 23,
+        "retry_successes": 17,
+        "serial": [
+          31.782255106083337,
+          23.362492925593752,
+          41.40989609809062
+        ],
+        "tokens": [
+          229.75,
+          215.0,
+          245.16666666666666
+        ],
+        "tools": [
+          0.4040045991666667,
+          0.21165807956041668,
+          0.638479774353125
+        ],
+        "wrong_edit": 1,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 2,
+        "failed_preservation": 2,
+        "harmful": 17,
+        "interventions": 0,
+        "median_tools": 0.0085654995,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 0,
+        "recomputed": 2,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.075494857458334,
+          6.41624315550625,
+          8.02624284915729
+        ],
+        "tokens": [
+          119.25,
+          113.375,
+          130.04166666666666
+        ],
+        "tools": [
+          0.02583783141666667,
+          0.010960369067708335,
+          0.04614167570520829
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      }
+    },
+    "QWEN/concurrent/2": {
+      "first_position": 15,
+      "paired": {
+        "delta": [
+          0.75,
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "discordant_repos": 18,
+        "losses": 0,
+        "wins": 18
+      },
+      "selective": {
+        "calls": 2.0,
+        "completion": [
+          0.75,
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "equal": 6,
+        "failed_preservation": 5,
+        "harmful": 0,
+        "interventions": 23,
+        "median_tools": 0.1030113755,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 18,
+        "recomputed": 29,
+        "retries": 23,
+        "retry_successes": 18,
+        "serial": [
+          31.429397829916667,
+          22.867887141649998,
+          41.24743546938229
+        ],
+        "tokens": [
+          229.75,
+          215.45833333333334,
+          243.875
+        ],
+        "tools": [
+          0.36012105033333336,
+          0.17465181878750002,
+          0.590142816144791
+        ],
+        "wrong_edit": 1,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 2,
+        "failed_preservation": 3,
+        "harmful": 14,
+        "interventions": 0,
+        "median_tools": 0.0069408115,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 0,
+        "recomputed": 2,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.119142371541667,
+          6.591329730667708,
+          7.811914470783333
+        ],
+        "tokens": [
+          119.29166666666667,
+          113.58333333333333,
+          129.66666666666666
+        ],
+        "tools": [
+          0.023010718708333332,
+          0.010372817764583332,
+          0.03756921201770827
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      }
+    },
+    "QWEN/concurrent/3": {
+      "first_position": 8,
+      "paired": {
+        "delta": [
+          0.75,
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "discordant_repos": 18,
+        "losses": 0,
+        "wins": 18
+      },
+      "selective": {
+        "calls": 2.0,
+        "completion": [
+          0.75,
+          0.5833333333333334,
+          0.9166666666666666
+        ],
+        "equal": 5,
+        "failed_preservation": 5,
+        "harmful": 0,
+        "interventions": 23,
+        "median_tools": 0.11051920949999999,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 18,
+        "recomputed": 28,
+        "retries": 23,
+        "retry_successes": 18,
+        "serial": [
+          30.122410264458335,
+          21.694635023940627,
+          40.23078065148229
+        ],
+        "tokens": [
+          229.625,
+          215.16666666666666,
+          244.58333333333334
+        ],
+        "tools": [
+          0.3894657314166667,
+          0.16819347483333336,
+          0.6804974615343748
+        ],
+        "wrong_edit": 1,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      },
+      "unmanaged": {
+        "calls": 1.0416666666666667,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 2,
+        "failed_preservation": 2,
+        "harmful": 12,
+        "interventions": 0,
+        "median_tools": 0.0062385625,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 1,
+        "passed": 0,
+        "recomputed": 2,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          7.0828575625,
+          6.475165030116667,
+          7.811707699819792
+        ],
+        "tokens": [
+          119.16666666666667,
+          113.41666666666667,
+          129.75
+        ],
+        "tools": [
+          0.011859854083333335,
+          0.006451991497916666,
+          0.01939234340625
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 0,
+        "zero_reuse": 1
+      }
+    },
+    "QWEN/concurrent/all": {
+      "first_position": 46,
+      "paired": {
+        "delta": [
+          0.7395833333333334,
+          0.5833333333333334,
+          0.875
+        ],
+        "discordant_repos": 21,
+        "losses": 0,
+        "wins": 71
+      },
+      "selective": {
+        "calls": 2.03125,
+        "completion": [
+          0.7395833333333334,
+          0.5833333333333334,
+          0.875
+        ],
+        "equal": 18,
+        "failed_preservation": 22,
+        "harmful": 0,
+        "interventions": 93,
+        "median_tools": 0.194888459,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 3,
+        "passed": 71,
+        "recomputed": 111,
+        "retries": 93,
+        "retry_successes": 71,
+        "serial": [
+          40.134146114739586,
+          29.56819486866641,
+          51.686987614746094
+        ],
+        "tokens": [
+          233.59375,
+          226.95833333333334,
+          240.34401041666663
+        ],
+        "tools": [
+          0.7760759697187501,
+          0.4472709913033854,
+          1.1710247719062499
+        ],
+        "wrong_edit": 3,
+        "wrong_use": 0,
+        "zero_reuse": 3
+      },
+      "unmanaged": {
+        "calls": 1.0625,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 6,
+        "failed_preservation": 9,
+        "harmful": 58,
+        "interventions": 0,
+        "median_tools": 0.0076473949999999995,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 3,
+        "passed": 0,
+        "recomputed": 6,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          15.196650529916667,
+          10.524309912421876,
+          21.265933556683578
+        ],
+        "tokens": [
+          121.92708333333333,
+          116.77083333333333,
+          127.53125
+        ],
+        "tools": [
+          0.051092137052083327,
+          0.028459871915364584,
+          0.07653210255234372
+        ],
+        "wrong_edit": 96,
+        "wrong_use": 0,
+        "zero_reuse": 3
+      }
+    },
+    "SMOL/all/0": {
+      "first_position": 48,
+      "paired": {
+        "delta": [
+          0.5208333333333334,
+          0.375,
+          0.6666666666666666
+        ],
+        "discordant_repos": 18,
+        "losses": 0,
+        "wins": 25
+      },
+      "selective": {
+        "calls": 1.7708333333333333,
+        "completion": [
+          0.625,
+          0.5208333333333334,
+          0.7291666666666666
+        ],
+        "equal": 22,
+        "failed_preservation": 13,
+        "harmful": 0,
+        "interventions": 19,
+        "median_tools": 0.9330313960000001,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 29,
+        "passed": 30,
+        "recomputed": 65,
+        "retries": 19,
+        "retry_successes": 15,
+        "serial": [
+          15.6967962178125,
+          10.626357891615104,
+          21.778183762905204
+        ],
+        "tokens": [
+          219.33333333333334,
+          193.37447916666667,
+          246.29218749999995
+        ],
+        "tools": [
+          1.9313511223125,
+          1.1407874771239581,
+          2.9018845554484365
+        ],
+        "wrong_edit": 5,
+        "wrong_use": 0,
+        "zero_reuse": 10
+      },
+      "unmanaged": {
+        "calls": 1.375,
+        "completion": [
+          0.10416666666666667,
+          0.020833333333333332,
+          0.1875
+        ],
+        "equal": 15,
+        "failed_preservation": 4,
+        "harmful": 20,
+        "interventions": 0,
+        "median_tools": 0.0218961875,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 10,
+        "passed": 5,
+        "recomputed": 20,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          11.598635211145833,
+          6.9365576741343755,
+          17.43405657698541
+        ],
+        "tokens": [
+          170.04166666666666,
+          146.165625,
+          196.125
+        ],
+        "tools": [
+          0.3372896104375,
+          0.09176790128437498,
+          0.7209880781229164
+        ],
+        "wrong_edit": 43,
+        "wrong_use": 19,
+        "zero_reuse": 10
+      }
+    },
+    "SMOL/all/1": {
+      "first_position": 48,
+      "paired": {
+        "delta": [
+          0.3541666666666667,
+          0.1875,
+          0.5208333333333334
+        ],
+        "discordant_repos": 11,
+        "losses": 0,
+        "wins": 17
+      },
+      "selective": {
+        "calls": 1.5625,
+        "completion": [
+          0.5416666666666666,
+          0.4166666666666667,
+          0.6666666666666666
+        ],
+        "equal": 31,
+        "failed_preservation": 13,
+        "harmful": 0,
+        "interventions": 15,
+        "median_tools": 0.080825229,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 33,
+        "passed": 26,
+        "recomputed": 70,
+        "retries": 15,
+        "retry_successes": 10,
+        "serial": [
+          1.8591440122291667,
+          1.5276943623875,
+          2.2113036003036455
+        ],
+        "tokens": [
+          192.08333333333334,
+          167.37447916666667,
+          218.29218749999995
+        ],
+        "tools": [
+          0.18673046875,
+          0.10003331440677082,
+          0.3091389610161453
+        ],
+        "wrong_edit": 9,
+        "wrong_use": 0,
+        "zero_reuse": 18
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.1875,
+          0.10416666666666667,
+          0.2916666666666667
+        ],
+        "equal": 27,
+        "failed_preservation": 8,
+        "harmful": 14,
+        "interventions": 0,
+        "median_tools": 0.0076109585,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 18,
+        "passed": 9,
+        "recomputed": 36,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.2499265754791666,
+          1.0226719302322915,
+          1.5003264974375
+        ],
+        "tokens": [
+          153.41666666666666,
+          132.0,
+          176.08333333333334
+        ],
+        "tools": [
+          0.017990360145833332,
+          0.008800119929166668,
+          0.029466884963020832
+        ],
+        "wrong_edit": 39,
+        "wrong_use": 15,
+        "zero_reuse": 18
+      }
+    },
+    "SMOL/all/2": {
+      "first_position": 48,
+      "paired": {
+        "delta": [
+          0.4791666666666667,
+          0.3333333333333333,
+          0.625
+        ],
+        "discordant_repos": 17,
+        "losses": 0,
+        "wins": 23
+      },
+      "selective": {
+        "calls": 1.4791666666666667,
+        "completion": [
+          0.5833333333333334,
+          0.4791666666666667,
+          0.6875
+        ],
+        "equal": 20,
+        "failed_preservation": 15,
+        "harmful": 0,
+        "interventions": 19,
+        "median_tools": 0.0814519785,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 29,
+        "passed": 28,
+        "recomputed": 63,
+        "retries": 19,
+        "retry_successes": 12,
+        "serial": [
+          2.5297962499166666,
+          1.8592388634333332,
+          3.305911760790104
+        ],
+        "tokens": [
+          181.64583333333334,
+          164.10364583333333,
+          202.14583333333334
+        ],
+        "tools": [
+          0.2043350807083333,
+          0.1033214677171875,
+          0.339136750518229
+        ],
+        "wrong_edit": 5,
+        "wrong_use": 0,
+        "zero_reuse": 10
+      },
+      "unmanaged": {
+        "calls": 1.0833333333333333,
+        "completion": [
+          0.10416666666666667,
+          0.041666666666666664,
+          0.1875
+        ],
+        "equal": 15,
+        "failed_preservation": 8,
+        "harmful": 22,
+        "interventions": 0,
+        "median_tools": 0.007355999,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 10,
+        "passed": 5,
+        "recomputed": 20,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.07858547825,
+          0.9138450624609376,
+          1.3005579404124998
+        ],
+        "tokens": [
+          132.54166666666666,
+          120.79166666666667,
+          149.375
+        ],
+        "tools": [
+          0.013368078958333333,
+          0.007619680965104168,
+          0.02093142007291667
+        ],
+        "wrong_edit": 43,
+        "wrong_use": 19,
+        "zero_reuse": 10
+      }
+    },
+    "SMOL/all/3": {
+      "first_position": 48,
+      "paired": {
+        "delta": [
+          0.25,
+          0.125,
+          0.3958333333333333
+        ],
+        "discordant_repos": 9,
+        "losses": 0,
+        "wins": 12
+      },
+      "selective": {
+        "calls": 1.5416666666666667,
+        "completion": [
+          0.5,
+          0.3958333333333333,
+          0.6041666666666666
+        ],
+        "equal": 40,
+        "failed_preservation": 12,
+        "harmful": 0,
+        "interventions": 12,
+        "median_tools": 0.052644395499999996,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 36,
+        "passed": 24,
+        "recomputed": 76,
+        "retries": 12,
+        "retry_successes": 7,
+        "serial": [
+          2.511619625958333,
+          1.6343916083166667,
+          3.656196210652079
+        ],
+        "tokens": [
+          191.9375,
+          164.35364583333333,
+          221.70885416666664
+        ],
+        "tools": [
+          0.17200683252083335,
+          0.0819630853984375,
+          0.2814985409749999
+        ],
+        "wrong_edit": 12,
+        "wrong_use": 0,
+        "zero_reuse": 24
+      },
+      "unmanaged": {
+        "calls": 1.2916666666666667,
+        "completion": [
+          0.25,
+          0.14583333333333334,
+          0.3541666666666667
+        ],
+        "equal": 36,
+        "failed_preservation": 4,
+        "harmful": 10,
+        "interventions": 0,
+        "median_tools": 0.009934396,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 12,
+        "recomputed": 48,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.2998831130208333,
+          1.0697275523791667,
+          1.546893229717187
+        ],
+        "tokens": [
+          160.66666666666666,
+          137.33229166666666,
+          186.33333333333334
+        ],
+        "tools": [
+          0.0149075453125,
+          0.009330118103645833,
+          0.02217178092812499
+        ],
+        "wrong_edit": 36,
+        "wrong_use": 12,
+        "zero_reuse": 24
+      }
+    },
+    "SMOL/all/all": {
+      "first_position": 192,
+      "paired": {
+        "delta": [
+          0.4010416666666667,
+          0.3385416666666667,
+          0.4635416666666667
+        ],
+        "discordant_repos": 24,
+        "losses": 0,
+        "wins": 77
+      },
+      "selective": {
+        "calls": 1.5885416666666667,
+        "completion": [
+          0.5625,
+          0.4947916666666667,
+          0.625
+        ],
+        "equal": 113,
+        "failed_preservation": 53,
+        "harmful": 0,
+        "interventions": 65,
+        "median_tools": 0.110796646,
+        "n": 192,
+        "no_opportunity": 0,
+        "no_path_reuse": 127,
+        "passed": 108,
+        "recomputed": 274,
+        "retries": 65,
+        "retry_successes": 44,
+        "serial": [
+          5.649339026479168,
+          4.341986545936849,
+          7.1993586180848945
+        ],
+        "tokens": [
+          196.25,
+          192.75,
+          199.91158854166667
+        ],
+        "tools": [
+          0.6236058760729166,
+          0.3850897132196615,
+          0.9044683408652344
+        ],
+        "wrong_edit": 31,
+        "wrong_use": 0,
+        "zero_reuse": 62
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.16145833333333334,
+          0.140625,
+          0.1875
+        ],
+        "equal": 93,
+        "failed_preservation": 24,
+        "harmful": 66,
+        "interventions": 0,
+        "median_tools": 0.009324875,
+        "n": 192,
+        "no_opportunity": 0,
+        "no_path_reuse": 62,
+        "passed": 31,
+        "recomputed": 124,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          3.8067575944739587,
+          2.6767072562945313,
+          5.230106738849998
+        ],
+        "tokens": [
+          154.16666666666666,
+          151.98958333333334,
+          156.33333333333334
+        ],
+        "tools": [
+          0.09588889871354167,
+          0.033744012827083336,
+          0.19412330434804673
+        ],
+        "wrong_edit": 161,
+        "wrong_use": 65,
+        "zero_reuse": 62
+      }
+    },
+    "SMOL/caller/0": {
+      "first_position": 24,
+      "paired": {
+        "delta": [
+          0.4166666666666667,
+          0.20833333333333334,
+          0.625
+        ],
+        "discordant_repos": 10,
+        "losses": 0,
+        "wins": 10
+      },
+      "selective": {
+        "calls": 1.375,
+        "completion": [
+          0.625,
+          0.4166666666666667,
+          0.8333333333333334
+        ],
+        "equal": 5,
+        "failed_preservation": 9,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 1.0911931245,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 15,
+        "recomputed": 29,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          13.1103490955,
+          8.439833687876042,
+          18.887076098374997
+        ],
+        "tokens": [
+          170.04166666666666,
+          146.165625,
+          196.125
+        ],
+        "tools": [
+          1.8490034947916667,
+          1.1179318191895833,
+          2.73310325991354
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      },
+      "unmanaged": {
+        "calls": 1.375,
+        "completion": [
+          0.20833333333333334,
+          0.041666666666666664,
+          0.375
+        ],
+        "equal": 5,
+        "failed_preservation": 2,
+        "harmful": 10,
+        "interventions": 0,
+        "median_tools": 0.0231655415,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 5,
+        "recomputed": 10,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          11.700715849124999,
+          7.021626055036458,
+          17.529907766820827
+        ],
+        "tokens": [
+          170.04166666666666,
+          146.165625,
+          196.125
+        ],
+        "tools": [
+          0.43937024841666666,
+          0.13210479595104166,
+          0.8732461818041656
+        ],
+        "wrong_edit": 19,
+        "wrong_use": 19,
+        "zero_reuse": 5
+      }
+    },
+    "SMOL/caller/1": {
+      "first_position": 24,
+      "paired": {
+        "delta": [
+          0.2916666666666667,
+          0.125,
+          0.5
+        ],
+        "discordant_repos": 7,
+        "losses": 0,
+        "wins": 7
+      },
+      "selective": {
+        "calls": 1.25,
+        "completion": [
+          0.6666666666666666,
+          0.4583333333333333,
+          0.8333333333333334
+        ],
+        "equal": 9,
+        "failed_preservation": 8,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.097006293,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 16,
+        "recomputed": 33,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.4472950539166665,
+          1.1985989119208333,
+          1.7189329198427081
+        ],
+        "tokens": [
+          153.41666666666666,
+          132.0,
+          176.08333333333334
+        ],
+        "tools": [
+          0.21535883858333335,
+          0.11428425145104167,
+          0.35144204300416654
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 9
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.375,
+          0.20833333333333334,
+          0.5833333333333334
+        ],
+        "equal": 9,
+        "failed_preservation": 4,
+        "harmful": 7,
+        "interventions": 0,
+        "median_tools": 0.0076109585,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 9,
+        "passed": 9,
+        "recomputed": 18,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.2517836544583332,
+          1.0245825434947917,
+          1.5026139552312499
+        ],
+        "tokens": [
+          153.41666666666666,
+          132.0,
+          176.08333333333334
+        ],
+        "tools": [
+          0.019847439125,
+          0.009101791346875,
+          0.033512157443749996
+        ],
+        "wrong_edit": 15,
+        "wrong_use": 15,
+        "zero_reuse": 9
+      }
+    },
+    "SMOL/caller/2": {
+      "first_position": 24,
+      "paired": {
+        "delta": [
+          0.4583333333333333,
+          0.25,
+          0.6666666666666666
+        ],
+        "discordant_repos": 11,
+        "losses": 0,
+        "wins": 11
+      },
+      "selective": {
+        "calls": 1.0833333333333333,
+        "completion": [
+          0.6666666666666666,
+          0.4583333333333333,
+          0.8333333333333334
+        ],
+        "equal": 5,
+        "failed_preservation": 8,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.080577208,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 16,
+        "recomputed": 29,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.2642330607083334,
+          1.0692387564822918,
+          1.497904196495833
+        ],
+        "tokens": [
+          132.54166666666666,
+          120.79166666666667,
+          149.375
+        ],
+        "tools": [
+          0.19901566141666668,
+          0.09671207021875,
+          0.3334776208072916
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      },
+      "unmanaged": {
+        "calls": 1.0833333333333333,
+        "completion": [
+          0.20833333333333334,
+          0.08333333333333333,
+          0.375
+        ],
+        "equal": 5,
+        "failed_preservation": 4,
+        "harmful": 11,
+        "interventions": 0,
+        "median_tools": 0.006991540500000001,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 5,
+        "recomputed": 10,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.0787542082083335,
+          0.9145603555760418,
+          1.3009108622458332
+        ],
+        "tokens": [
+          132.54166666666666,
+          120.79166666666667,
+          149.375
+        ],
+        "tools": [
+          0.013536808916666665,
+          0.007216907328125,
+          0.02279733980104166
+        ],
+        "wrong_edit": 19,
+        "wrong_use": 19,
+        "zero_reuse": 5
+      }
+    },
+    "SMOL/caller/3": {
+      "first_position": 24,
+      "paired": {
+        "delta": [
+          0.20833333333333334,
+          0.041666666666666664,
+          0.375
+        ],
+        "discordant_repos": 5,
+        "losses": 0,
+        "wins": 5
+      },
+      "selective": {
+        "calls": 1.2916666666666667,
+        "completion": [
+          0.7083333333333334,
+          0.5,
+          0.875
+        ],
+        "equal": 12,
+        "failed_preservation": 7,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.052644395499999996,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 24,
+        "passed": 17,
+        "recomputed": 36,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.4531494409583334,
+          1.1820475621572917,
+          1.750341603942708
+        ],
+        "tokens": [
+          160.66666666666666,
+          137.33229166666666,
+          186.33333333333334
+        ],
+        "tools": [
+          0.16817387325,
+          0.07268259862083333,
+          0.2906701704291666
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 12
+      },
+      "unmanaged": {
+        "calls": 1.2916666666666667,
+        "completion": [
+          0.5,
+          0.2916666666666667,
+          0.7083333333333334
+        ],
+        "equal": 12,
+        "failed_preservation": 2,
+        "harmful": 5,
+        "interventions": 0,
+        "median_tools": 0.0095301255,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 12,
+        "passed": 12,
+        "recomputed": 24,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.2988007795833332,
+          1.0681590919697916,
+          1.5468892183395833
+        ],
+        "tokens": [
+          160.66666666666666,
+          137.33229166666666,
+          186.33333333333334
+        ],
+        "tools": [
+          0.013825211875,
+          0.008406808329166666,
+          0.021440890422916664
+        ],
+        "wrong_edit": 12,
+        "wrong_use": 12,
+        "zero_reuse": 12
+      }
+    },
+    "SMOL/caller/all": {
+      "first_position": 96,
+      "paired": {
+        "delta": [
+          0.34375,
+          0.3020833333333333,
+          0.3958333333333333
+        ],
+        "discordant_repos": 24,
+        "losses": 0,
+        "wins": 33
+      },
+      "selective": {
+        "calls": 1.25,
+        "completion": [
+          0.6666666666666666,
+          0.6145833333333334,
+          0.7083333333333334
+        ],
+        "equal": 31,
+        "failed_preservation": 32,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.1312193335,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 96,
+        "passed": 64,
+        "recomputed": 127,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.318756662770833,
+          3.1960643026054685,
+          5.714233747011979
+        ],
+        "tokens": [
+          154.16666666666666,
+          151.98958333333334,
+          156.33333333333334
+        ],
+        "tools": [
+          0.6078879670104166,
+          0.3861638796526042,
+          0.8740731248039055
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 31
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.3229166666666667,
+          0.28125,
+          0.375
+        ],
+        "equal": 31,
+        "failed_preservation": 12,
+        "harmful": 33,
+        "interventions": 0,
+        "median_tools": 0.009172583500000001,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 31,
+        "passed": 31,
+        "recomputed": 62,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          3.83251362284375,
+          2.701643812906511,
+          5.2546688867062485
+        ],
+        "tokens": [
+          154.16666666666666,
+          151.98958333333334,
+          156.33333333333334
+        ],
+        "tools": [
+          0.12164492708333331,
+          0.04416493990703125,
+          0.23155654720755195
+        ],
+        "wrong_edit": 65,
+        "wrong_use": 65,
+        "zero_reuse": 31
+      }
+    },
+    "SMOL/concurrent/0": {
+      "first_position": 24,
+      "paired": {
+        "delta": [
+          0.625,
+          0.4166666666666667,
+          0.8333333333333334
+        ],
+        "discordant_repos": 15,
+        "losses": 0,
+        "wins": 15
+      },
+      "selective": {
+        "calls": 2.1666666666666665,
+        "completion": [
+          0.625,
+          0.4166666666666667,
+          0.8333333333333334
+        ],
+        "equal": 17,
+        "failed_preservation": 4,
+        "harmful": 0,
+        "interventions": 19,
+        "median_tools": 0.8866057505,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 15,
+        "recomputed": 36,
+        "retries": 19,
+        "retry_successes": 15,
+        "serial": [
+          18.283243340125,
+          12.654168291916665,
+          24.90934821319375
+        ],
+        "tokens": [
+          268.625,
+          237.25,
+          300.0416666666667
+        ],
+        "tools": [
+          2.0136987498333334,
+          1.0647295209864585,
+          3.191441116605208
+        ],
+        "wrong_edit": 5,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      },
+      "unmanaged": {
+        "calls": 1.375,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 10,
+        "failed_preservation": 2,
+        "harmful": 10,
+        "interventions": 0,
+        "median_tools": 0.0209051045,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 0,
+        "recomputed": 10,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          11.496554573166668,
+          6.8347424364531255,
+          17.336396045361457
+        ],
+        "tokens": [
+          170.04166666666666,
+          146.165625,
+          196.125
+        ],
+        "tools": [
+          0.23520897245833336,
+          0.04042983952916667,
+          0.5677101971458325
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      }
+    },
+    "SMOL/concurrent/1": {
+      "first_position": 24,
+      "paired": {
+        "delta": [
+          0.4166666666666667,
+          0.20833333333333334,
+          0.625
+        ],
+        "discordant_repos": 10,
+        "losses": 0,
+        "wins": 10
+      },
+      "selective": {
+        "calls": 1.875,
+        "completion": [
+          0.4166666666666667,
+          0.20833333333333334,
+          0.625
+        ],
+        "equal": 22,
+        "failed_preservation": 5,
+        "harmful": 0,
+        "interventions": 15,
+        "median_tools": 0.080825229,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 9,
+        "passed": 10,
+        "recomputed": 37,
+        "retries": 15,
+        "retry_successes": 10,
+        "serial": [
+          2.2709929705416667,
+          1.7636182004052083,
+          2.8456328144093748
+        ],
+        "tokens": [
+          230.75,
+          197.91666666666666,
+          264.2510416666666
+        ],
+        "tools": [
+          0.15810209891666666,
+          0.08368151080208332,
+          0.26972320400624994
+        ],
+        "wrong_edit": 9,
+        "wrong_use": 0,
+        "zero_reuse": 9
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 18,
+        "failed_preservation": 4,
+        "harmful": 7,
+        "interventions": 0,
+        "median_tools": 0.007502707,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 9,
+        "passed": 0,
+        "recomputed": 18,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.2480694965,
+          1.0210233810125,
+          1.4985976536197914
+        ],
+        "tokens": [
+          153.41666666666666,
+          132.0,
+          176.08333333333334
+        ],
+        "tools": [
+          0.016133281166666666,
+          0.008189084940625,
+          0.027518017727083337
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 0,
+        "zero_reuse": 9
+      }
+    },
+    "SMOL/concurrent/2": {
+      "first_position": 24,
+      "paired": {
+        "delta": [
+          0.5,
+          0.2916666666666667,
+          0.7083333333333334
+        ],
+        "discordant_repos": 12,
+        "losses": 0,
+        "wins": 12
+      },
+      "selective": {
+        "calls": 1.875,
+        "completion": [
+          0.5,
+          0.2916666666666667,
+          0.7083333333333334
+        ],
+        "equal": 15,
+        "failed_preservation": 7,
+        "harmful": 0,
+        "interventions": 19,
+        "median_tools": 0.0814519785,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 12,
+        "recomputed": 34,
+        "retries": 19,
+        "retry_successes": 12,
+        "serial": [
+          3.7953594391250003,
+          2.467229132327083,
+          5.3592539521874984
+        ],
+        "tokens": [
+          230.75,
+          204.08333333333334,
+          257.5010416666666
+        ],
+        "tools": [
+          0.2096545,
+          0.10760408262187499,
+          0.3458794065447916
+        ],
+        "wrong_edit": 5,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      },
+      "unmanaged": {
+        "calls": 1.0833333333333333,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 10,
+        "failed_preservation": 4,
+        "harmful": 11,
+        "interventions": 0,
+        "median_tools": 0.007844875,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 0,
+        "recomputed": 10,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.0784167482916667,
+          0.9136093967041667,
+          1.300223185573958
+        ],
+        "tokens": [
+          132.54166666666666,
+          120.79166666666667,
+          149.375
+        ],
+        "tools": [
+          0.013199348999999999,
+          0.007914323915625,
+          0.019498428534374997
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      }
+    },
+    "SMOL/concurrent/3": {
+      "first_position": 24,
+      "paired": {
+        "delta": [
+          0.2916666666666667,
+          0.125,
+          0.5
+        ],
+        "discordant_repos": 7,
+        "losses": 0,
+        "wins": 7
+      },
+      "selective": {
+        "calls": 1.7916666666666667,
+        "completion": [
+          0.2916666666666667,
+          0.125,
+          0.5
+        ],
+        "equal": 28,
+        "failed_preservation": 5,
+        "harmful": 0,
+        "interventions": 12,
+        "median_tools": 0.0535839585,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 12,
+        "passed": 7,
+        "recomputed": 40,
+        "retries": 12,
+        "retry_successes": 7,
+        "serial": [
+          3.570089810958333,
+          1.9365589982041667,
+          5.768409728986458
+        ],
+        "tokens": [
+          223.20833333333334,
+          187.375,
+          261.0843749999999
+        ],
+        "tools": [
+          0.17583979179166667,
+          0.0883354369,
+          0.277173431290625
+        ],
+        "wrong_edit": 12,
+        "wrong_use": 0,
+        "zero_reuse": 12
+      },
+      "unmanaged": {
+        "calls": 1.2916666666666667,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 24,
+        "failed_preservation": 2,
+        "harmful": 5,
+        "interventions": 0,
+        "median_tools": 0.0112138965,
+        "n": 24,
+        "no_opportunity": 0,
+        "no_path_reuse": 12,
+        "passed": 0,
+        "recomputed": 24,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          1.3009654464583333,
+          1.0707276116489584,
+          1.5468102664468746
+        ],
+        "tokens": [
+          160.66666666666666,
+          137.33229166666666,
+          186.33333333333334
+        ],
+        "tools": [
+          0.015989878750000002,
+          0.009797797916666667,
+          0.025149764638541666
+        ],
+        "wrong_edit": 24,
+        "wrong_use": 0,
+        "zero_reuse": 12
+      }
+    },
+    "SMOL/concurrent/all": {
+      "first_position": 96,
+      "paired": {
+        "delta": [
+          0.4583333333333333,
+          0.3645833333333333,
+          0.5416666666666666
+        ],
+        "discordant_repos": 22,
+        "losses": 0,
+        "wins": 44
+      },
+      "selective": {
+        "calls": 1.9270833333333333,
+        "completion": [
+          0.4583333333333333,
+          0.3645833333333333,
+          0.5416666666666666
+        ],
+        "equal": 82,
+        "failed_preservation": 21,
+        "harmful": 0,
+        "interventions": 65,
+        "median_tools": 0.093668771,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 31,
+        "passed": 44,
+        "recomputed": 147,
+        "retries": 65,
+        "retry_successes": 44,
+        "serial": [
+          6.9799213901875,
+          5.375419952047136,
+          8.816386607184633
+        ],
+        "tokens": [
+          238.33333333333334,
+          232.20833333333334,
+          244.42708333333334
+        ],
+        "tools": [
+          0.6393237851354167,
+          0.36312143971432287,
+          0.9671225586591146
+        ],
+        "wrong_edit": 31,
+        "wrong_use": 0,
+        "zero_reuse": 31
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 62,
+        "failed_preservation": 12,
+        "harmful": 33,
+        "interventions": 0,
+        "median_tools": 0.009389834,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 31,
+        "passed": 0,
+        "recomputed": 62,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          3.7810015661041665,
+          2.6527171874565103,
+          5.208003742015885
+        ],
+        "tokens": [
+          154.16666666666666,
+          151.98958333333334,
+          156.33333333333334
+        ],
+        "tools": [
+          0.07013287034375,
+          0.02043306152109375,
+          0.15544129743333324
+        ],
+        "wrong_edit": 96,
+        "wrong_use": 0,
+        "zero_reuse": 31
+      }
+    },
+    "all/all/0": {
+      "first_position": 76,
+      "paired": {
+        "delta": [
+          0.6041666666666666,
+          0.4895833333333333,
+          0.71875
+        ],
+        "discordant_repos": 24,
+        "losses": 0,
+        "wins": 58
+      },
+      "selective": {
+        "calls": 1.6979166666666667,
+        "completion": [
+          0.65625,
+          0.5520833333333334,
+          0.7604166666666666
+        ],
+        "equal": 25,
+        "failed_preservation": 28,
+        "harmful": 0,
+        "interventions": 43,
+        "median_tools": 0.9547899795,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 53,
+        "passed": 63,
+        "recomputed": 116,
+        "retries": 43,
+        "retry_successes": 33,
+        "serial": [
+          35.28601864488542,
+          23.706304214505728,
+          49.05145895188411
+        ],
+        "tokens": [
+          203.47916666666666,
+          185.85416666666666,
+          222.3231770833333
+        ],
+        "tools": [
+          2.2489821109583334,
+          1.389187889773698,
+          3.2256124600765603
+        ],
+        "wrong_edit": 5,
+        "wrong_use": 0,
+        "zero_reuse": 10
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.052083333333333336,
+          0.010416666666666666,
+          0.09375
+        ],
+        "equal": 15,
+        "failed_preservation": 8,
+        "harmful": 50,
+        "interventions": 0,
+        "median_tools": 0.019929500000000003,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 10,
+        "passed": 5,
+        "recomputed": 20,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          25.548900389864585,
+          14.981254424119792,
+          38.55578201863175
+        ],
+        "tokens": [
+          150.02083333333334,
+          133.14583333333334,
+          168.7718749999999
+        ],
+        "tools": [
+          0.2355039974270833,
+          0.10360956787031249,
+          0.42391348023203085
+        ],
+        "wrong_edit": 91,
+        "wrong_use": 43,
+        "zero_reuse": 10
+      }
+    },
+    "all/all/1": {
+      "first_position": 66,
+      "paired": {
+        "delta": [
+          0.53125,
+          0.4270833333333333,
+          0.6354166666666666
+        ],
+        "discordant_repos": 22,
+        "losses": 0,
+        "wins": 51
+      },
+      "selective": {
+        "calls": 1.5416666666666667,
+        "completion": [
+          0.6354166666666666,
+          0.5416666666666666,
+          0.7291666666666666
+        ],
+        "equal": 36,
+        "failed_preservation": 25,
+        "harmful": 0,
+        "interventions": 38,
+        "median_tools": 0.108965584,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 58,
+        "passed": 61,
+        "recomputed": 122,
+        "retries": 38,
+        "retry_successes": 27,
+        "serial": [
+          10.728122968010418,
+          8.58644590355026,
+          13.148642219009634
+        ],
+        "tokens": [
+          183.29166666666666,
+          169.26015625,
+          199.62526041666663
+        ],
+        "tools": [
+          0.28493931303125003,
+          0.150942042046875,
+          0.45624566013749995
+        ],
+        "wrong_edit": 10,
+        "wrong_use": 0,
+        "zero_reuse": 20
+      },
+      "unmanaged": {
+        "calls": 1.1458333333333333,
+        "completion": [
+          0.10416666666666667,
+          0.052083333333333336,
+          0.16666666666666666
+        ],
+        "equal": 30,
+        "failed_preservation": 12,
+        "harmful": 48,
+        "interventions": 0,
+        "median_tools": 0.0082260415,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 20,
+        "passed": 10,
+        "recomputed": 40,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.161590962145833,
+          3.778503541417969,
+          4.711484590360155
+        ],
+        "tokens": [
+          136.33333333333334,
+          123.70833333333333,
+          150.97968749999995
+        ],
+        "tools": [
+          0.020794341458333334,
+          0.011014972097135417,
+          0.03258696176015625
+        ],
+        "wrong_edit": 86,
+        "wrong_use": 38,
+        "zero_reuse": 20
+      }
+    },
+    "all/all/2": {
+      "first_position": 78,
+      "paired": {
+        "delta": [
+          0.5729166666666666,
+          0.4583333333333333,
+          0.6875
+        ],
+        "discordant_repos": 22,
+        "losses": 0,
+        "wins": 55
+      },
+      "selective": {
+        "calls": 1.5,
+        "completion": [
+          0.6354166666666666,
+          0.5416666666666666,
+          0.7291666666666666
+        ],
+        "equal": 27,
+        "failed_preservation": 29,
+        "harmful": 0,
+        "interventions": 42,
+        "median_tools": 0.0871751675,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 54,
+        "passed": 61,
+        "recomputed": 117,
+        "retries": 42,
+        "retry_successes": 30,
+        "serial": [
+          10.969236280760418,
+          8.625567635523177,
+          13.649113624651559
+        ],
+        "tokens": [
+          178.08333333333334,
+          167.88541666666666,
+          191.5106770833333
+        ],
+        "tools": [
+          0.26515358805208333,
+          0.1337951397111979,
+          0.4345688879161458
+        ],
+        "wrong_edit": 6,
+        "wrong_use": 0,
+        "zero_reuse": 12
+      },
+      "unmanaged": {
+        "calls": 1.0625,
+        "completion": [
+          0.0625,
+          0.020833333333333332,
+          0.10416666666666667
+        ],
+        "equal": 18,
+        "failed_preservation": 14,
+        "harmful": 50,
+        "interventions": 0,
+        "median_tools": 0.0069782075,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 12,
+        "passed": 6,
+        "recomputed": 24,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.096681054333334,
+          3.7911625724609377,
+          4.522894877044531
+        ],
+        "tokens": [
+          125.91666666666667,
+          117.375,
+          138.8125
+        ],
+        "tools": [
+          0.016006528270833334,
+          0.009165140747916667,
+          0.02367822050390625
+        ],
+        "wrong_edit": 90,
+        "wrong_use": 42,
+        "zero_reuse": 12
+      }
+    },
+    "all/all/3": {
+      "first_position": 64,
+      "paired": {
+        "delta": [
+          0.4375,
+          0.34375,
+          0.53125
+        ],
+        "discordant_repos": 21,
+        "losses": 0,
+        "wins": 42
+      },
+      "selective": {
+        "calls": 1.53125,
+        "completion": [
+          0.5729166666666666,
+          0.4895833333333333,
+          0.6458333333333334
+        ],
+        "equal": 46,
+        "failed_preservation": 28,
+        "harmful": 0,
+        "interventions": 35,
+        "median_tools": 0.067036979,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 61,
+        "passed": 55,
+        "recomputed": 129,
+        "retries": 35,
+        "retry_successes": 25,
+        "serial": [
+          10.637122039635416,
+          8.42793497980625,
+          13.235881260054425
+        ],
+        "tokens": [
+          183.16666666666666,
+          166.58333333333334,
+          201.41666666666666
+        ],
+        "tools": [
+          0.26633008255208335,
+          0.13182927942942707,
+          0.43539300700989575
+        ],
+        "wrong_edit": 13,
+        "wrong_use": 0,
+        "zero_reuse": 26
+      },
+      "unmanaged": {
+        "calls": 1.1666666666666667,
+        "completion": [
+          0.13541666666666666,
+          0.08333333333333333,
+          0.19791666666666666
+        ],
+        "equal": 39,
+        "failed_preservation": 8,
+        "harmful": 34,
+        "interventions": 0,
+        "median_tools": 0.0082136035,
+        "n": 96,
+        "no_opportunity": 0,
+        "no_path_reuse": 26,
+        "passed": 13,
+        "recomputed": 52,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.191972060010417,
+          3.8171263110091145,
+          4.627832466064322
+        ],
+        "tokens": [
+          139.91666666666666,
+          126.10416666666667,
+          155.35416666666666
+        ],
+        "tools": [
+          0.013985421947916667,
+          0.008363612208854168,
+          0.021188992653645822
+        ],
+        "wrong_edit": 83,
+        "wrong_use": 35,
+        "zero_reuse": 26
+      }
+    },
+    "all/all/all": {
+      "first_position": 284,
+      "paired": {
+        "delta": [
+          0.5364583333333334,
+          0.484375,
+          0.5885416666666666
+        ],
+        "discordant_repos": 24,
+        "losses": 0,
+        "wins": 206
+      },
+      "selective": {
+        "calls": 1.5677083333333333,
+        "completion": [
+          0.625,
+          0.5729166666666666,
+          0.6770833333333334
+        ],
+        "equal": 134,
+        "failed_preservation": 110,
+        "harmful": 0,
+        "interventions": 158,
+        "median_tools": 0.1431734385,
+        "n": 384,
+        "no_opportunity": 0,
+        "no_path_reuse": 226,
+        "passed": 240,
+        "recomputed": 484,
+        "retries": 158,
+        "retry_successes": 115,
+        "serial": [
+          16.905124983322917,
+          13.12695647699564,
+          21.040794120672327
+        ],
+        "tokens": [
+          187.00520833333334,
+          183.47395833333334,
+          190.6328125
+        ],
+        "tools": [
+          0.7663512736484375,
+          0.48252431407376306,
+          1.0848942402035155
+        ],
+        "wrong_edit": 34,
+        "wrong_use": 0,
+        "zero_reuse": 68
+      },
+      "unmanaged": {
+        "calls": 1.15625,
+        "completion": [
+          0.08854166666666667,
+          0.07291666666666667,
+          0.10677083333333333
+        ],
+        "equal": 102,
+        "failed_preservation": 42,
+        "harmful": 182,
+        "interventions": 0,
+        "median_tools": 0.008463021,
+        "n": 384,
+        "no_opportunity": 0,
+        "no_path_reuse": 68,
+        "passed": 34,
+        "recomputed": 136,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          9.499786116588542,
+          6.870330929555599,
+          12.72938432131874
+        ],
+        "tokens": [
+          138.046875,
+          135.31770833333334,
+          140.890625
+        ],
+        "tools": [
+          0.07157257227604168,
+          0.037238077000390626,
+          0.12090343969251302
+        ],
+        "wrong_edit": 350,
+        "wrong_use": 158,
+        "zero_reuse": 68
+      }
+    },
+    "all/caller/0": {
+      "first_position": 38,
+      "paired": {
+        "delta": [
+          0.5208333333333334,
+          0.3541666666666667,
+          0.6875
+        ],
+        "discordant_repos": 16,
+        "losses": 0,
+        "wins": 25
+      },
+      "selective": {
+        "calls": 1.25,
+        "completion": [
+          0.625,
+          0.4583333333333333,
+          0.7916666666666666
+        ],
+        "equal": 5,
+        "failed_preservation": 18,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 1.0226701660000002,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 48,
+        "passed": 30,
+        "recomputed": 53,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          27.829154990458335,
+          16.989643530823436,
+          41.074571367704685
+        ],
+        "tokens": [
+          150.02083333333334,
+          133.14583333333334,
+          168.7718749999999
+        ],
+        "tools": [
+          2.5157585980208332,
+          1.4559120182213543,
+          3.801715219952083
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.10416666666666667,
+          0.020833333333333332,
+          0.1875
+        ],
+        "equal": 5,
+        "failed_preservation": 4,
+        "harmful": 25,
+        "interventions": 0,
+        "median_tools": 0.0185411255,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 5,
+        "recomputed": 10,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          25.594969829062503,
+          15.013764640763542,
+          38.592375972399466
+        ],
+        "tokens": [
+          150.02083333333334,
+          133.14583333333334,
+          168.7718749999999
+        ],
+        "tools": [
+          0.281573436625,
+          0.124392019571875,
+          0.49507250256354124
+        ],
+        "wrong_edit": 43,
+        "wrong_use": 43,
+        "zero_reuse": 5
+      }
+    },
+    "all/caller/1": {
+      "first_position": 33,
+      "paired": {
+        "delta": [
+          0.5,
+          0.3541666666666667,
+          0.6458333333333334
+        ],
+        "discordant_repos": 18,
+        "losses": 0,
+        "wins": 24
+      },
+      "selective": {
+        "calls": 1.1458333333333333,
+        "completion": [
+          0.7083333333333334,
+          0.5416666666666666,
+          0.8541666666666666
+        ],
+        "equal": 10,
+        "failed_preservation": 14,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.1184304165,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 48,
+        "passed": 34,
+        "recomputed": 58,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.4296218977083335,
+          4.007467554408854,
+          5.036990199559375
+        ],
+        "tokens": [
+          136.33333333333334,
+          123.70833333333333,
+          150.97968749999995
+        ],
+        "tools": [
+          0.2888252770208333,
+          0.14841763581770834,
+          0.46744582094062476
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 10
+      },
+      "unmanaged": {
+        "calls": 1.1458333333333333,
+        "completion": [
+          0.20833333333333334,
+          0.10416666666666667,
+          0.3333333333333333
+        ],
+        "equal": 10,
+        "failed_preservation": 6,
+        "harmful": 24,
+        "interventions": 0,
+        "median_tools": 0.0079080415,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 10,
+        "passed": 10,
+        "recomputed": 20,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.1613997473125,
+          3.7786483937802084,
+          4.710137736109375
+        ],
+        "tokens": [
+          136.33333333333334,
+          123.70833333333333,
+          150.97968749999995
+        ],
+        "tools": [
+          0.020603126625,
+          0.0110087431203125,
+          0.03178865580677082
+        ],
+        "wrong_edit": 38,
+        "wrong_use": 38,
+        "zero_reuse": 10
+      }
+    },
+    "all/caller/2": {
+      "first_position": 39,
+      "paired": {
+        "delta": [
+          0.5208333333333334,
+          0.3541666666666667,
+          0.6875
+        ],
+        "discordant_repos": 16,
+        "losses": 0,
+        "wins": 25
+      },
+      "selective": {
+        "calls": 1.0625,
+        "completion": [
+          0.6458333333333334,
+          0.4791666666666667,
+          0.7916666666666666
+        ],
+        "equal": 6,
+        "failed_preservation": 17,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.0934817085,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 48,
+        "passed": 31,
+        "recomputed": 54,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.326093927,
+          3.968868625573958,
+          4.765833410819271
+        ],
+        "tokens": [
+          125.91666666666667,
+          117.375,
+          138.8125
+        ],
+        "tools": [
+          0.2454194009375,
+          0.12252544596510417,
+          0.4045239266177082
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 6
+      },
+      "unmanaged": {
+        "calls": 1.0625,
+        "completion": [
+          0.125,
+          0.041666666666666664,
+          0.20833333333333334
+        ],
+        "equal": 6,
+        "failed_preservation": 7,
+        "harmful": 25,
+        "interventions": 0,
+        "median_tools": 0.0068297285,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 6,
+        "passed": 6,
+        "recomputed": 12,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.09458254875,
+          3.789778996577083,
+          4.519638962541145
+        ],
+        "tokens": [
+          125.91666666666667,
+          117.375,
+          138.8125
+        ],
+        "tools": [
+          0.0139080226875,
+          0.007943714925000001,
+          0.021185232946354167
+        ],
+        "wrong_edit": 42,
+        "wrong_use": 42,
+        "zero_reuse": 6
+      }
+    },
+    "all/caller/3": {
+      "first_position": 32,
+      "paired": {
+        "delta": [
+          0.3541666666666667,
+          0.22916666666666666,
+          0.5
+        ],
+        "discordant_repos": 14,
+        "losses": 0,
+        "wins": 17
+      },
+      "selective": {
+        "calls": 1.1666666666666667,
+        "completion": [
+          0.625,
+          0.4791666666666667,
+          0.7708333333333334
+        ],
+        "equal": 13,
+        "failed_preservation": 18,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.0621611245,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 48,
+        "passed": 30,
+        "recomputed": 61,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.4279940415625,
+          3.9880144784000002,
+          4.9375498639197914
+        ],
+        "tokens": [
+          139.91666666666666,
+          126.10416666666667,
+          155.35416666666666
+        ],
+        "tools": [
+          0.2500074035,
+          0.1234315832578125,
+          0.41159499221249984
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 13
+      },
+      "unmanaged": {
+        "calls": 1.1666666666666667,
+        "completion": [
+          0.2708333333333333,
+          0.16666666666666666,
+          0.3958333333333333
+        ],
+        "equal": 13,
+        "failed_preservation": 4,
+        "harmful": 17,
+        "interventions": 0,
+        "median_tools": 0.007883896500000001,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 13,
+        "passed": 13,
+        "recomputed": 26,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.192032615541667,
+          3.8154494273854165,
+          4.6289215809479165
+        ],
+        "tokens": [
+          139.91666666666666,
+          126.10416666666667,
+          155.35416666666666
+        ],
+        "tools": [
+          0.014045977479166666,
+          0.0076783799265625,
+          0.022483362674999955
+        ],
+        "wrong_edit": 35,
+        "wrong_use": 35,
+        "zero_reuse": 13
+      }
+    },
+    "all/caller/all": {
+      "first_position": 142,
+      "paired": {
+        "delta": [
+          0.4739583333333333,
+          0.421875,
+          0.5260416666666666
+        ],
+        "discordant_repos": 24,
+        "losses": 0,
+        "wins": 91
+      },
+      "selective": {
+        "calls": 1.15625,
+        "completion": [
+          0.6510416666666666,
+          0.6041666666666666,
+          0.6979166666666666
+        ],
+        "equal": 34,
+        "failed_preservation": 67,
+        "harmful": 0,
+        "interventions": 0,
+        "median_tools": 0.14427629250000001,
+        "n": 192,
+        "no_opportunity": 0,
+        "no_path_reuse": 192,
+        "passed": 125,
+        "recomputed": 226,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          10.253216214182292,
+          7.558417288115495,
+          13.536208607196738
+        ],
+        "tokens": [
+          138.046875,
+          135.31770833333334,
+          140.890625
+        ],
+        "tools": [
+          0.8250026698697916,
+          0.5006407121983073,
+          1.1986942083286456
+        ],
+        "wrong_edit": 0,
+        "wrong_use": 0,
+        "zero_reuse": 34
+      },
+      "unmanaged": {
+        "calls": 1.15625,
+        "completion": [
+          0.17708333333333334,
+          0.14583333333333334,
+          0.21354166666666666
+        ],
+        "equal": 34,
+        "failed_preservation": 21,
+        "harmful": 91,
+        "interventions": 0,
+        "median_tools": 0.008270958,
+        "n": 192,
+        "no_opportunity": 0,
+        "no_path_reuse": 34,
+        "passed": 34,
+        "recomputed": 68,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          9.510746185166665,
+          6.881629833413411,
+          12.7411654594733
+        ],
+        "tokens": [
+          138.046875,
+          135.31770833333334,
+          140.890625
+        ],
+        "tools": [
+          0.08253264085416666,
+          0.041516059999609375,
+          0.13768606896901037
+        ],
+        "wrong_edit": 158,
+        "wrong_use": 158,
+        "zero_reuse": 34
+      }
+    },
+    "all/concurrent/0": {
+      "first_position": 38,
+      "paired": {
+        "delta": [
+          0.6875,
+          0.5625,
+          0.8125
+        ],
+        "discordant_repos": 22,
+        "losses": 0,
+        "wins": 33
+      },
+      "selective": {
+        "calls": 2.1458333333333335,
+        "completion": [
+          0.6875,
+          0.5625,
+          0.8125
+        ],
+        "equal": 20,
+        "failed_preservation": 10,
+        "harmful": 0,
+        "interventions": 43,
+        "median_tools": 0.8866057505,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 33,
+        "recomputed": 63,
+        "retries": 43,
+        "retry_successes": 33,
+        "serial": [
+          42.7428822993125,
+          30.057225026044275,
+          57.14163360326768
+        ],
+        "tokens": [
+          256.9375,
+          237.64479166666666,
+          277.18802083333327
+        ],
+        "tools": [
+          1.9822056238958332,
+          1.2189513390380209,
+          2.857526885315625
+        ],
+        "wrong_edit": 5,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      },
+      "unmanaged": {
+        "calls": 1.25,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 10,
+        "failed_preservation": 4,
+        "harmful": 25,
+        "interventions": 0,
+        "median_tools": 0.0209051045,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 5,
+        "passed": 0,
+        "recomputed": 10,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          25.502830950666667,
+          14.945943011907813,
+          38.520619583135414
+        ],
+        "tokens": [
+          150.02083333333334,
+          133.14583333333334,
+          168.7718749999999
+        ],
+        "tools": [
+          0.18943455822916666,
+          0.07298000058802083,
+          0.3606684275588541
+        ],
+        "wrong_edit": 48,
+        "wrong_use": 0,
+        "zero_reuse": 5
+      }
+    },
+    "all/concurrent/1": {
+      "first_position": 33,
+      "paired": {
+        "delta": [
+          0.5625,
+          0.4375,
+          0.6875
+        ],
+        "discordant_repos": 20,
+        "losses": 0,
+        "wins": 27
+      },
+      "selective": {
+        "calls": 1.9375,
+        "completion": [
+          0.5625,
+          0.4375,
+          0.6875
+        ],
+        "equal": 26,
+        "failed_preservation": 11,
+        "harmful": 0,
+        "interventions": 38,
+        "median_tools": 0.09926873,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 10,
+        "passed": 27,
+        "recomputed": 64,
+        "retries": 38,
+        "retry_successes": 27,
+        "serial": [
+          17.0266240383125,
+          12.795409967953125,
+          21.829289770954684
+        ],
+        "tokens": [
+          230.25,
+          211.60364583333333,
+          250.375
+        ],
+        "tools": [
+          0.2810533490416667,
+          0.14999660545625002,
+          0.4474152590692706
+        ],
+        "wrong_edit": 10,
+        "wrong_use": 0,
+        "zero_reuse": 10
+      },
+      "unmanaged": {
+        "calls": 1.1458333333333333,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 20,
+        "failed_preservation": 6,
+        "harmful": 24,
+        "interventions": 0,
+        "median_tools": 0.008297083,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 10,
+        "passed": 0,
+        "recomputed": 20,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.161782176979167,
+          3.77811345705,
+          4.711319528689062
+        ],
+        "tokens": [
+          136.33333333333334,
+          123.70833333333333,
+          150.97968749999995
+        ],
+        "tools": [
+          0.020985556291666665,
+          0.010321110209375,
+          0.03493489356562499
+        ],
+        "wrong_edit": 48,
+        "wrong_use": 0,
+        "zero_reuse": 10
+      }
+    },
+    "all/concurrent/2": {
+      "first_position": 39,
+      "paired": {
+        "delta": [
+          0.625,
+          0.5,
+          0.75
+        ],
+        "discordant_repos": 21,
+        "losses": 0,
+        "wins": 30
+      },
+      "selective": {
+        "calls": 1.9375,
+        "completion": [
+          0.625,
+          0.5,
+          0.75
+        ],
+        "equal": 21,
+        "failed_preservation": 12,
+        "harmful": 0,
+        "interventions": 42,
+        "median_tools": 0.0847850835,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 6,
+        "passed": 30,
+        "recomputed": 63,
+        "retries": 42,
+        "retry_successes": 30,
+        "serial": [
+          17.612378634520834,
+          12.9435535723625,
+          22.92783158644322
+        ],
+        "tokens": [
+          230.25,
+          216.41614583333333,
+          245.72968749999995
+        ],
+        "tools": [
+          0.2848877751666667,
+          0.14413955721770835,
+          0.4646149000515617
+        ],
+        "wrong_edit": 6,
+        "wrong_use": 0,
+        "zero_reuse": 6
+      },
+      "unmanaged": {
+        "calls": 1.0625,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 12,
+        "failed_preservation": 7,
+        "harmful": 25,
+        "interventions": 0,
+        "median_tools": 0.00734602,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 6,
+        "passed": 0,
+        "recomputed": 12,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.098779559916666,
+          3.791936298808854,
+          4.525046221409373
+        ],
+        "tokens": [
+          125.91666666666667,
+          117.375,
+          138.8125
+        ],
+        "tools": [
+          0.018105033854166667,
+          0.009878289957291666,
+          0.027496302261979164
+        ],
+        "wrong_edit": 48,
+        "wrong_use": 0,
+        "zero_reuse": 6
+      }
+    },
+    "all/concurrent/3": {
+      "first_position": 32,
+      "paired": {
+        "delta": [
+          0.5208333333333334,
+          0.3958333333333333,
+          0.6458333333333334
+        ],
+        "discordant_repos": 20,
+        "losses": 0,
+        "wins": 25
+      },
+      "selective": {
+        "calls": 1.8958333333333333,
+        "completion": [
+          0.5208333333333334,
+          0.3958333333333333,
+          0.6458333333333334
+        ],
+        "equal": 33,
+        "failed_preservation": 10,
+        "harmful": 0,
+        "interventions": 35,
+        "median_tools": 0.08231287500000001,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 13,
+        "passed": 25,
+        "recomputed": 68,
+        "retries": 35,
+        "retry_successes": 25,
+        "serial": [
+          16.846250037708334,
+          12.547679247640104,
+          21.90004988129999
+        ],
+        "tokens": [
+          226.41666666666666,
+          204.75,
+          249.35520833333322
+        ],
+        "tools": [
+          0.2826527616041667,
+          0.1367571226890625,
+          0.46819509944322896
+        ],
+        "wrong_edit": 13,
+        "wrong_use": 0,
+        "zero_reuse": 13
+      },
+      "unmanaged": {
+        "calls": 1.1666666666666667,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 26,
+        "failed_preservation": 4,
+        "harmful": 17,
+        "interventions": 0,
+        "median_tools": 0.008665333,
+        "n": 48,
+        "no_opportunity": 0,
+        "no_path_reuse": 13,
+        "passed": 0,
+        "recomputed": 26,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          4.191911504479166,
+          3.817977773428646,
+          4.627036585191146
+        ],
+        "tokens": [
+          139.91666666666666,
+          126.10416666666667,
+          155.35416666666666
+        ],
+        "tools": [
+          0.013924866416666666,
+          0.0085767805515625,
+          0.022066165784895824
+        ],
+        "wrong_edit": 48,
+        "wrong_use": 0,
+        "zero_reuse": 13
+      }
+    },
+    "all/concurrent/all": {
+      "first_position": 142,
+      "paired": {
+        "delta": [
+          0.5989583333333334,
+          0.5208333333333334,
+          0.6770833333333334
+        ],
+        "discordant_repos": 24,
+        "losses": 0,
+        "wins": 115
+      },
+      "selective": {
+        "calls": 1.9791666666666667,
+        "completion": [
+          0.5989583333333334,
+          0.5208333333333334,
+          0.6770833333333334
+        ],
+        "equal": 100,
+        "failed_preservation": 43,
+        "harmful": 0,
+        "interventions": 158,
+        "median_tools": 0.14245925050000002,
+        "n": 192,
+        "no_opportunity": 0,
+        "no_path_reuse": 34,
+        "passed": 115,
+        "recomputed": 258,
+        "retries": 158,
+        "retry_successes": 115,
+        "serial": [
+          23.557033752463543,
+          18.124777683708984,
+          29.442258179376687
+        ],
+        "tokens": [
+          235.96354166666666,
+          230.88020833333334,
+          240.97395833333334
+        ],
+        "tools": [
+          0.7076998774270833,
+          0.44236674774947915,
+          1.0163336478953122
+        ],
+        "wrong_edit": 34,
+        "wrong_use": 0,
+        "zero_reuse": 34
+      },
+      "unmanaged": {
+        "calls": 1.15625,
+        "completion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equal": 68,
+        "failed_preservation": 21,
+        "harmful": 91,
+        "interventions": 0,
+        "median_tools": 0.0085654995,
+        "n": 192,
+        "no_opportunity": 0,
+        "no_path_reuse": 34,
+        "passed": 0,
+        "recomputed": 68,
+        "retries": 0,
+        "retry_successes": 0,
+        "serial": [
+          9.488826048010417,
+          6.861689552360286,
+          12.71754534074713
+        ],
+        "tokens": [
+          138.046875,
+          135.31770833333334,
+          140.890625
+        ],
+        "tools": [
+          0.060612503697916674,
+          0.03028669549205729,
+          0.10636397622395832
+        ],
+        "wrong_edit": 192,
+        "wrong_use": 0,
+        "zero_reuse": 34
+      }
+    }
+  },
+  "n": 768,
+  "new": {
+    "QWEN": {
+      "added_episodes": 288,
+      "input_and_output": 9162,
+      "logical_calls": 369,
+      "logical_tokens": 42294,
+      "unique_new": 80
+    },
+    "SMOL": {
+      "added_episodes": 288,
+      "input_and_output": 13317,
+      "logical_calls": 394,
+      "logical_tokens": 48590,
+      "unique_new": 108
+    }
+  },
+  "plan": "fa4229be5630fc659dc29c415534b732078235edb65e4210eaea05e632ae9886",
+  "primary": "95677210abc250b76e9b46f518a767e8f315fb9bdf40d961c4fa94641e20570c"
+}
