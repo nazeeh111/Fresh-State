@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Verified completion · Fresh State</title>
+<style>
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182d31;background:#f7f8f6;
+--line:#ccd6d3;--muted:#556467;--accent:#00685f;--other:#a94b24;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-variant-numeric:tabular-nums}
+header{background:#102d31;color:#f8faf7}
+header>div,main{max-width:1256px;margin:auto;padding:0 40px}
+header>div{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header b{display:flex;align-items:center;gap:12px;font-size:18px}
+#sampleInfo{font-size:14px;color:#c2d7d3}
+main{padding-top:36px;padding-bottom:52px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.1vw,40px);line-height:1.15;letter-spacing:-.03em;font-weight:650}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+h3{font-size:16px;letter-spacing:-.01em}
+.intro{color:var(--muted);margin:8px 0 24px}
+.filters{display:grid;grid-template-columns:1fr 1.15fr 1.15fr 1.4fr;gap:20px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+label,summary{font-size:14px;font-weight:600}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #b7c7c4;border-radius:8px;min-height:40px}
+select{display:block;width:100%;min-width:0;padding:0 28px 0 12px;margin-top:6px;font-weight:450;text-overflow:ellipsis}
+select,input,button,summary{cursor:pointer}
+input{width:100%;margin:4px 0 0;accent-color:var(--accent);height:40px}
+output{float:right;color:var(--accent);font-family:var(--mono)}
+:focus-visible{outline:3px solid #126c63;outline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:36px;margin:28px 0 24px}
+.axis{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted)}
+.plot{min-width:0}
+#curve{width:100%;height:232px;display:block;overflow:visible}
+.legends{display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:15px;font-weight:540}
+.legends span{display:flex;align-items:center;gap:8px}
+.legends i{display:block;width:10px;height:10px;background:var(--accent);border-radius:50%}
+.legends span+span i{background:var(--other);border-radius:0}
+.legends strong{font-size:20px;color:var(--accent)}
+.legends span+span strong{color:var(--other)}
+.summary{padding-left:32px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:8px}
+#difference{color:var(--accent);font-size:clamp(40px,4.4vw,56px);font-weight:600;line-height:1.12;letter-spacing:-.04em}
+#difference small{font-size:19px;letter-spacing:0;font-weight:520}
+#uncertainty{font-size:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+#comparison{margin-top:12px}
+#segments{height:8px;display:flex;gap:2px;margin:8px 0;border-radius:3px;overflow:hidden}
+#segments i{background:var(--accent)}
+#segments i:nth-child(2){background:#b7c8c5}
+#segments i:nth-child(3){background:var(--other)}
+#situations{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+details{padding:12px 0 16px;border-block:1px solid var(--line)}
+details p{max-width:82ch;margin-top:8px;font-size:14px;color:var(--muted)}
+.inspector{margin-top:28px}
+.selector{display:grid;grid-template-columns:1fr 2.5fr auto;gap:16px;align-items:end;margin:16px 0}
+.selector select{margin:0}
+.selector>div{display:flex;gap:4px}
+button{padding-inline:16px;font-size:14px;font-weight:550}
+button:hover{background:#edf3ef}
+button:disabled{opacity:.55;cursor:default}
+.trace{border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden}
+.title{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eff3ef;border-bottom:1px solid var(--line);flex-wrap:wrap}
+code{font:14px var(--mono);overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:1fr 1fr}
+section.run{min-width:0;padding:20px}
+.run+section{border-left:1px solid var(--line)}
+.run h3{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.pass{color:var(--accent)}
+.fail{color:var(--other)}
+.line{font-size:14px;margin-top:12px;padding:10px 0;border-block:1px solid #e4ebe7}
+.event{margin:12px 0 0;font-size:14px}
+.event strong{font-weight:600;display:block}
+[hidden]{display:none!important}
+footer{margin-top:20px}
+@media(max-width:900px){header>div,main{padding-inline:24px}.filters{grid-template-columns:1fr 1fr}.top{gap:20px;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr)}.summary{padding-left:20px}.selector{grid-template-columns:minmax(150px,1fr) minmax(0,2fr)}.selector>div{grid-column:1/3}}
+@media(max-width:720px){header>div,main{padding-inline:16px}header>div{min-height:64px}#sampleInfo{font-size:12px;text-align:right;max-width:48%}main{padding-top:24px}.intro{font-size:14px;margin-bottom:16px}.filters{gap:12px;padding-bottom:16px}.top,.columns,.selector{grid-template-columns:1fr}.top{margin-top:20px}.summary{padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}.selector>div{grid-column:auto}.selector{gap:8px}.legends{gap:12px;font-size:13px}.legends strong{font-size:17px}#curve{height:200px}.run+section{border-left:0;border-top:1px solid var(--line)}section.run,.title{padding:16px}.axis{font-size:11px}select{padding-left:8px}.filters label{min-width:0}button{flex:1}}
+</style>
+</head>
+<body>
+<header><div>
+<b><svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><path d="M3 4h6c7 0 7 16 14 16h6M3 20h6c7 0 7-16 14-16h6" fill="none" stroke="#8ed8c5" stroke-width="2"/><g fill="#fff"><circle cx="3" cy="4" r="3"/><circle cx="3" cy="20" r="3"/><circle cx="29" cy="4" r="3"/><circle cx="29" cy="20" r="3"/></g></svg>Fresh State</b>
+<span id="sampleInfo"></span></div></header>
+<main>
+<h1>Verified completion by budget</h1>
+<p class="intro">Compare selective refresh with another policy on the same Python edits. Every assigned task counts.</p>
+<div class="filters">
+<label>Model<select id="model"><option value="all">Both families</option><option value="SMOL">SmolLM2 135M</option><option value="QWEN">Qwen3 0.6B</option></select></label>
+<label>Workspace change<select id="change"></select></label>
+<label>Comparison<select id="baseline"></select></label>
+<label>Token cap <output for="budget" id="cap">600</output><input id="budget" type="range" min="0" max="7" step="1" value="7"></label>
+</div>
+<div class="top">
+<div class="plot">
+<div id="legend" class="legends"></div>
+<svg role="img" id="curve" aria-label="Completion versus total model tokens"></svg>
+<p class="note">Horizontal axis shows the input and output tokens allowed per task. Decisions and retries count in full.</p>
+</div>
+<div class="summary" aria-live="polite">
+<h3>Paired difference</h3>
+<div id="difference"></div>
+<p id="uncertainty"></p>
+<p id="precision" class="note"></p>
+<div id="comparison"><b id="pairCount"></b><div id="segments"></div><div id="situations"></div></div>
+</div>
+</div>
+<details>
+<summary>How to read the comparison</summary>
+<p>Each task is an identifier migration in a pinned package. A clean Python process checks syntax, the exact new file contents and the contributor’s work. The models select actions from the same menu. Cold starts have no prepared search.</p>
+<p>Lower caps truncate observed runs. An edit counts only when the full successful trajectory fits. No new actions are inferred under a lower cap. Statistics next to each trace describe the original full run.</p>
+<p>The interval resamples whole repositories 20,000 times. The five conditions have equal weight in the pooled figure. A zero-width interval can mean the two policies agreed on every observed pair. This does not establish equivalence on other repositories. The primary contrast uses unmanaged persistence at 600 tokens.</p>
+<p id="policyInfo"></p>
+</details>
+<section class="inspector">
+<h2>Inspect a matched pair</h2>
+<div class="selector"><select aria-label="Pair outcome" id="subset">
+<option value="all">All outcomes</option><option value="win">Selective only passed</option><option value="loss">Comparison only passed</option><option value="same">Same outcome</option></select>
+<select id="pair" aria-label="Repository and condition"></select>
+<div><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+</div>
+<div id="detail"></div>
+</section>
+<footer class="note">Offline evidence · No requests to a model or network. The paper reports the separate free-generation and SWE-Shift checks.</footer>
+</main>
+<script id="records" type="application/json">__RECORDS__</script>
+<script>
+"use strict";
+const db=JSON.parse(document.getElementById("records").textContent);
+const $=s=>document.getElementById(s);
+const caps=[100,150,200,250,300,400,500,600];
+const labels=db.labels;
+const families={SMOL:"SmolLM2",QWEN:"Qwen3"};
+const actions={survey:"Find references",scan:"Search and rename",literal_all:"Replace text across package",literal:"Replace matching text",preview:"Inspect a source example",identified:"Rename in matching files"};
+const docs={fresh:"Fresh script launches Python and reruns the saved search on demand.",unmanaged:"Unmanaged persistence retains the previous Python objects.",reset:"Reset discards both values when a revision is observed.",notice:"Notice keeps both values and warns about a workspace change.",text:"Text rebuilds a plain report before each decision.",fresh_guard:"Fresh guard runs the script once more before an indexed edit and refuses a changed result.",use_only:"Use only refreshes saved values at lookup and skips the final check of the dependency set."};
+const sample=Uint8Array.from(atob(db.sample),c=>c.charCodeAt(0));
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const pct=x=>(x*100).toFixed(1)+"%";
+const pp=x=>(x>0?"+":"")+(100*x).toFixed(1);
+const result=(r,b)=>+(r.ok&&r.tokens<=b);
+const sum=(a,f)=>a.reduce((s,v)=>s+f(v),0);
+const option=(id,key,title)=>$(id).add(new Option(title,key));
+const name=r=>r.slug+"  ·  "+families[r.model]+"  ·  "+labels[r.branch];
+const pick=()=>$("baseline").value;
+const cap=()=>caps[Number($("budget").value)];
+let active=[], shown=[];
+$("sampleInfo").textContent=(db.pilot?"Pilot · ":"")+db.n+" repositories · "+(db.rows.length*db.arms.length).toLocaleString("en-US")+" episodes";
+for(const c of ["all",...db.branches])option("change",c,labels[c]);
+for(const a of db.arms)if(a!=="selective")option("baseline",a,labels[a]);
+$("baseline").value="unmanaged";
+function interval(diffs){
+ const n=db.n, pairs=active.length, draws=sample.length/n;
+ const bins=new Int32Array(pairs*2+1);
+ for(let i=0,offset=0;i<draws;i++){
+  let total=0;
+  for(let j=0;j<n;j++)total+=diffs[sample[offset++]];
+  bins[total+pairs]++;
+ }
+ function valueAt(rank){
+  let count=0;
+  for(let i=0;i<bins.length;i++){
+   count+=bins[i];
+   if(rank<count)return (i-pairs)/pairs;
+  }
+ }
+ const q=p=>{const x=p*(draws-1),i=Math.floor(x),v=valueAt(i);return v+(valueAt(i+1)-v)*(x-i)};
+ return [q(.025),q(.975)];
+}
+function odds(arm,limit){return sum(active,r=>result(r.runs[arm],limit))/active.length}
+function curve(){
+ const box=$("curve"),w=Math.max(270,box.clientWidth),h=box.clientHeight;
+ const x=b=>45+(w-66)*(b-100)/500;
+ const y=v=>15+(h-47)*(1-v);
+ const line=(a,b,c,d,color="#d7dfdc",width=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+ const text=(a,b,t,anchor)=>'<text class="axis" x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+t+'</text>';
+ let svg="<title>Verified completion fractions for each recorded token cutoff</title>";
+ for(let i=0;i<=4;i++){
+   let u=y(i/4);svg+=line(45,u,w-18,u)+text(38,u+4,i*25+"%","end")
+ }
+ for(let b=100;b<=600;b+=100)svg+=text(x(b),h-9,b,"middle");
+ svg+=line(x(cap()),13,x(cap()),h-31,"#354c4c",1.2);
+ for(let [a,c,shift] of [[pick(),"#a94b24",-2.5],["selective","#00685f",2.5]]){
+   const points=caps.map(b=>[x(b)+shift,y(odds(a,b)),b]);
+   svg+='<polyline points="'+points.map(p=>p[0]+","+p[1]).join(" ")+'" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round" fill="none"/>';
+   for(const [px,py,b] of points){
+     const r=b===cap()?6:3.7;
+     const tip='<title>'+labels[a]+', '+b+' tokens, '+pct(odds(a,b))+'</title>';
+     svg+='<g fill="'+c+'" stroke="white" stroke-width="1.25">'+tip+(a==="selective"?'<circle cx="'+px+'" cy="'+py+'" r="'+r+'"/>':'<rect x="'+(px-r)+'" y="'+(py-r)+'" width="'+r*2+'" height="'+r*2+'"/>')+'</g>'
+   }
+ }
+ box.innerHTML=svg;
+}
+function difference(r){return result(r.runs.selective,cap())-result(r.runs[pick()],cap())}
+function trace(a,item){
+ const r=item.runs[a], status=r.tokens>cap()?"Over cap":r.ok?"Passed":"Failed";
+ let body='<section class="run"><h3>'+labels[a]+'<span class="'+(status==="Passed"?"pass":"fail")+'">'+status+'</span></h3>';
+ body+='<p class="note">'+r.tokens+' tokens · '+r.retries+(r.retries===1?' retry':' retries')+' · '+r.tool.toFixed(3)+' s in tools</p>';
+ body+='<div class="line">'+r.actions.map(k=>esc(actions[k])).join(' → ')+'</div>';
+ body+='<p class="event">'+(r.reuse?"Reused saved data":"No saved data reused")+(r.refresh.length?" · Refreshed "+esc(r.refresh.join(", ")):"")+'</p>';
+ for(let [i,t] of r.attempts.entries()){
+   let sentence=t.used==null?"":t.used?"Already stale at lookup. ":t.edit?"Changed before writing. ":"Current at both checks. ";
+   body+='<div class="event"><strong>Attempt '+(i+1)+' · '+(t.applied?'Applied':'Refused')+'</strong>'+sentence+t.paths+' candidate '+(t.paths===1?'path.':'paths.')+'</div>';
+ }
+ if(r.harmful)body+='<p class="event fail">The same edit would have passed with corrected paths.</p>';
+ body+='<p class="event note">Decision IDs · '+r.identifiers.map(s=>s.slice(0,9)).join(" / ")+'</p>';
+ return body+"</section>";
+}
+function inspect(){
+ const index=Number($("pair").value);
+ const row=shown[index];
+ $("prev").disabled=!index;
+ $("next").disabled=!row||index===shown.length-1;
+ $("pair").disabled=!row;
+ if(!row){$("detail").innerHTML='<p>No pairs in this subset. Select another outcome.</p>';return}
+ $("detail").innerHTML='<div class="trace"><div class="title"><code>'+esc(row.old)+' → '+esc(row.new)+'</code><span class="note">'+esc(row.slug)+' · '+row.commit.slice(0,9)+'</span></div><div class="columns">'+trace("selective",row)+trace(pick(),row)+'</div></div>'
+}
+function list(){
+ const previous=shown[Number($("pair").value)];
+ const mode=$("subset").value;
+ shown=active.filter(r=>mode==="all"||difference(r)===({win:1,loss:-1,same:0})[mode]);
+ shown.sort((a,b)=>Math.abs(difference(b))-Math.abs(difference(a)));
+ $("pair").replaceChildren();
+ shown.forEach((r,i)=>option("pair",i,name(r)));
+ if(!shown.length)option("pair","","No matching pairs");
+ if(shown.includes(previous))$("pair").value=String(shown.indexOf(previous));
+ inspect();
+}
+function render(){
+ const b=cap(),a=pick();
+ $("cap").textContent=b;
+ $("budget").setAttribute("aria-valuetext",b+" tokens");
+ active=db.rows.filter(r=>($("model").value==="all"||r.model===$("model").value)&&($("change").value==="all"||r.branch===$("change").value));
+ const wins=sum(active,r=>+(difference(r)>0)),loss=sum(active,r=>+(difference(r)<0)),ties=active.length-wins-loss;
+ const d=Array(db.n).fill(0);
+ for(const r of active)d[r.repo]+=difference(r);
+ const [lo,hi]=interval(d);
+ $("difference").innerHTML=pp((wins-loss)/active.length)+' <small>percentage points</small>';
+ $("uncertainty").textContent="95% interval from "+pp(lo)+" to "+pp(hi)+" points";
+ $("precision").textContent=wins+loss===0?"Every pair agrees at this cap.":"Resampled together within each repository.";
+ $("pairCount").textContent=active.length+" matched pairs";
+ $("segments").innerHTML=[wins,ties,loss].map(n=>'<i style="flex:'+n+'"></i>').join("");
+ $("situations").innerHTML="<span>"+wins+" wins</span><span>"+ties+" ties</span><span>"+loss+" losses</span>";
+ $("legend").innerHTML=["selective",a].map(k=>'<span><i></i>'+labels[k]+' <strong>'+pct(odds(k,b))+'</strong></span>').join("");
+ $("policyInfo").textContent=docs[a]+" Selective checks the dependencies of a saved result before using it and again before applying an indexed edit.";
+ curve();list();
+}
+for(const id of ["model","change","baseline"])$(id).onchange=render;
+$("budget").oninput=render;
+$("subset").onchange=list;
+$("pair").onchange=inspect;
+$("prev").onclick=()=>{$("pair").selectedIndex-=1;inspect()};
+$("next").onclick=()=>{$("pair").selectedIndex+=1;inspect()};
+window.addEventListener("resize",curve);
+render();
+</script>
+</body>
+</html>

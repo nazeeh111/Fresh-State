@@ -1,0 +1,187 @@
+{
+  "index": {
+    "cold": {
+      "faster_files": 14,
+      "file": {
+        "files": 565,
+        "median_cpu_ms": 120.2535,
+        "median_wall_ms": 3789.040521,
+        "parsed": 565
+      },
+      "mean_cpu_saved_ms": [
+        1.4343333333333332,
+        -3.873433333333333,
+        6.537953124999997
+      ],
+      "median_whole_over_file": 1.0341381644210466,
+      "script": {
+        "files": 565,
+        "median_cpu_ms": 183.3295,
+        "median_wall_ms": 5482.9064165,
+        "parsed": 565
+      },
+      "whole": {
+        "files": 565,
+        "median_cpu_ms": 127.7565,
+        "median_wall_ms": 3956.7888745,
+        "parsed": 565
+      }
+    },
+    "docs": {
+      "faster_files": 22,
+      "file": {
+        "files": 565,
+        "median_cpu_ms": 14.217,
+        "median_wall_ms": 53.3296255,
+        "parsed": 0
+      },
+      "mean_cpu_saved_ms": [
+        6.111083333333333,
+        3.3432791666666666,
+        9.325487499999998
+      ],
+      "median_whole_over_file": 1.2319679080984496,
+      "script": {
+        "files": 565,
+        "median_cpu_ms": 178.476,
+        "median_wall_ms": 5473.123292,
+        "parsed": 565
+      },
+      "whole": {
+        "files": 565,
+        "median_cpu_ms": 19.6155,
+        "median_wall_ms": 72.2852915,
+        "parsed": 0
+      }
+    },
+    "modified": {
+      "faster_files": 24,
+      "file": {
+        "files": 613,
+        "median_cpu_ms": 14.7625,
+        "median_wall_ms": 22.080583,
+        "parsed": 24
+      },
+      "mean_cpu_saved_ms": [
+        173.71512500000003,
+        106.59578854166666,
+        255.57360937499996
+      ],
+      "median_whole_over_file": 8.106326881364994,
+      "script": {
+        "files": 613,
+        "median_cpu_ms": 176.3915,
+        "median_wall_ms": 5178.1322085,
+        "parsed": 613
+      },
+      "whole": {
+        "files": 613,
+        "median_cpu_ms": 127.5545,
+        "median_wall_ms": 3725.9414375,
+        "parsed": 613
+      }
+    },
+    "new_caller": {
+      "faster_files": 24,
+      "file": {
+        "files": 613,
+        "median_cpu_ms": 18.572,
+        "median_wall_ms": 271.6616255,
+        "parsed": 24
+      },
+      "mean_cpu_saved_ms": [
+        165.23179166666668,
+        102.57416875,
+        241.69268645833327
+      ],
+      "median_whole_over_file": 7.132614589677526,
+      "script": {
+        "files": 613,
+        "median_cpu_ms": 176.8555,
+        "median_wall_ms": 4582.285396,
+        "parsed": 613
+      },
+      "whole": {
+        "files": 613,
+        "median_cpu_ms": 123.8455,
+        "median_wall_ms": 3816.7073545,
+        "parsed": 613
+      }
+    },
+    "new_noncaller": {
+      "faster_files": 24,
+      "file": {
+        "files": 589,
+        "median_cpu_ms": 22.1245,
+        "median_wall_ms": 57.431479,
+        "parsed": 24
+      },
+      "mean_cpu_saved_ms": [
+        170.218375,
+        104.11534583333334,
+        251.62167187499995
+      ],
+      "median_whole_over_file": 6.143885853411614,
+      "script": {
+        "files": 589,
+        "median_cpu_ms": 174.382,
+        "median_wall_ms": 4927.34475,
+        "parsed": 589
+      },
+      "whole": {
+        "files": 589,
+        "median_cpu_ms": 124.5295,
+        "median_wall_ms": 3640.956896,
+        "parsed": 589
+      }
+    },
+    "unchanged": {
+      "faster_files": 23,
+      "file": {
+        "files": 565,
+        "median_cpu_ms": 15.186,
+        "median_wall_ms": 32.5015835,
+        "parsed": 0
+      },
+      "mean_cpu_saved_ms": [
+        5.4735000000000005,
+        3.4848312499999996,
+        7.765380208333332
+      ],
+      "median_whole_over_file": 1.255638861502688,
+      "script": {
+        "files": 565,
+        "median_cpu_ms": 179.088,
+        "median_wall_ms": 5480.420271,
+        "parsed": 565
+      },
+      "whole": {
+        "files": 565,
+        "median_cpu_ms": 19.4815,
+        "median_wall_ms": 56.8720625,
+        "parsed": 0
+      }
+    }
+  },
+  "windows": {
+    "anchors": {
+      "n": 416,
+      "rebuilt": 416,
+      "stable": 56,
+      "wrong": 0
+    },
+    "cases": 120,
+    "eligible": 60,
+    "repositories": 13,
+    "status": {
+      "measured": 60,
+      "no overlapping replacement": 60
+    },
+    "unique": {
+      "n": 115,
+      "rebuilt": 115,
+      "stable": 17,
+      "wrong": 0
+    }
+  }
+}
