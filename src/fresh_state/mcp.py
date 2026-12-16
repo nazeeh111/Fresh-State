@@ -36,7 +36,7 @@ def definitions(allow_edits):
              schema({"name": STRING}, "name")),
     ]
     if allow_edits:
-        tools.append(tool("edit", "Explicitly write reviewed UTF-8 files once. Supply fresh_get tokens "
+        tools.append(tool("edit", "Write reviewed UTF-8 files. Starting a write retires all session tokens. Supply tokens "
                           "by name and changes by relative path, with before from proof['file:path'] "
                           "or null for a new file. On conflict inspect disk before retrying.",
                           schema({"tokens": {"type": "object", "minProperties": 1, "additionalProperties": STRING},

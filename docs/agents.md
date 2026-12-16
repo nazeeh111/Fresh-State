@@ -27,7 +27,7 @@ and [tools protocol](https://modelcontextprotocol.io/specification/2025-11-25/se
 Source editing is off by default. To enable it, append `--allow-edits` to the
 MCP server arguments. Inspect the proposed replacement and follow the host's
 approval policy. Call `fresh_edit` once with a token map and a change map as
-described in [the API](api.md). After a conflict, re-read affected files
+described in [the API](api.md). Starting a validated edit retires the session’s other edit tokens. After a conflict, re-read affected files
 and form a new plan. Files changed outside this tool do not have its guards.
 Use `fresh-state serve` for the complete headless JSONL interface, including
 fork and record. It accepts explicit edit requests by design.

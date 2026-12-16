@@ -52,8 +52,7 @@ print(receipt["calls"], receipt["work"])
 
 Inspect each hit and resolve the relevant imports. Once you have reviewed
 the replacement text, `index.edit(receipt, {path: text})` checks the
-entire search again, including files that had zero hits. A conflict
-requires a new plan. Writes are atomic per file. A conflict partway
+entire search again, including files that had zero hits. Starting a batch retires the session’s other edit tokens while retaining its saved values. A conflict requires a new plan. Writes are atomic per file. A conflict partway
 through a multi-file edit can leave earlier files changed.
 
 ## Connect an agent

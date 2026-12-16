@@ -10,6 +10,7 @@ containers when principals do not trust each other.
 
 ```python
 from fresh_state import Conflict, Workspace
+from fresh_state.edits import submit
 
 ws = Workspace(".", "pricing")
 ws.run("""
@@ -20,7 +21,8 @@ index = callers("legacy_price")
 """)
 receipt = ws.get("index")
 print(receipt["value"].keys())
-# After reviewing each replacement, call ws.edit(receipt, {path: new_text}).
+# After review, construct changes using the hashes in receipt["proof"].
+# submit(ws, tokens={"index": receipt["token"]}, changes=changes)
 # On Conflict, inspect the current files and prepare a new plan.
 ```
 
@@ -48,6 +50,23 @@ project-relative path to an object containing `before` (the SHA-256 from
 new file use a null before value. Existing targets must have been read. An
 implicit refresh never authorizes a pending edit. Old revisions expire even
 when the computed value happens to be equal.
+
+For agent requests, JSONL, MCP, `CallIndex.edit` and Python
+`fresh_state.edits.submit` claim the validated session token set before
+the first source write. Starting a batch retires all outstanding edit
+tokens in that session, including unrelated ones. Bindings remain saved.
+After a lost reply or an error, inspect disk and get new tokens before
+forming a new plan. A consumed request cannot be delivered again even
+when a collaborator has restored the previous file contents. Other
+sessions have independent receipt identities. This does not provide a
+multi-file transaction or protection against restoring a checkpoint itself.
+
+The low-level Python methods `Workspace.edit` and
+`Workspace.request("edit", ...)` are synchronous operations. They recheck
+evidence on every explicit invocation and perform no automatic retry.
+They do not retire tokens. A new explicit call can write again if the
+inputs have returned to their old bytes. Use `submit` for transports
+that may deliver a request more than once.
 
 ## File-level call index
 
@@ -78,6 +97,7 @@ Reserved bindings named `fs_files_*`, `fs_calls_*` and `fs_callset_*`
 hold the membership, per-file results and aggregate. Redefining one can make
 a query fail. The query refuses unparsable input. A path deletion removes it
 from the next result. Its previous binding can remain in the local store.
+The index normalizes identifiers with NFKC, matching Python syntax.
 Static call names alone cannot distinguish two imports with the same name.
 
 ## Supported Python

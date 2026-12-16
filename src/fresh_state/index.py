@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import ast
+import unicodedata
 
+from .edits import submit
 from .engine import Engine, empty
 from .files import Conflict, canonical, digest, parts
 from .storage import Store
@@ -18,6 +20,7 @@ class CallIndex:
     def __init__(self, workspace, symbol, pattern="**/*.py"):
         if type(symbol) is not str or not symbol.isidentifier():
             raise ValueError("expected a Python symbol")
+        symbol = unicodedata.normalize("NFKC", symbol)
         parts(pattern)
         self.workspace, self.symbol, self.pattern = workspace, symbol, pattern
         self.membership = binding("files", pattern)
@@ -27,6 +30,10 @@ class CallIndex:
         ws = self.workspace
         with Store(ws.files).locked() as db:
             engine = Engine(ws.files, db.load(ws.session) or empty(), refresh=refresh)
+            if not refresh and self.result in engine.nodes:
+                status, _ = engine.status(self.result)
+                if status != "current":
+                    raise Conflict(status + " aggregate. Call again with refresh enabled")
             edges = {}
             work = {"compute": [], "refresh": [], "reuse": []}
 
@@ -75,10 +82,12 @@ class CallIndex:
             raise Conflict("call index receipt mismatch")
         changes = {p: {"before": receipt["proof"].get("file:" + p), "text": data}
                    for p, data in replacements.items()}
-        return self.workspace.request("edit", tokens=receipt["tokens"], changes=changes)
+        return submit(self.workspace, tokens=receipt["tokens"], changes=changes)
 
 
 def dispatch(workspace, op, **fields):
+    if op == "edit":
+        return submit(workspace, **fields)
     if op == "callers":
         return CallIndex(workspace, fields["symbol"], fields.get("pattern", "**/*.py")).get(
             refresh=fields.get("refresh", True))
