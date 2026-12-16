@@ -50,3 +50,29 @@ closed. The grader is intentionally incomplete. Before running, verify the
 original source fails each task and independent positive controls pass.
 This measures bounded coding behavior on real files, not full-package builds.
 The public application runner has no dependency on any inference worker.
+
+## Source-window audit
+
+Match segmented reads in the public SWE-Shift grid to same-path textual
+replacements in its pinned operator bundle. Apply every relevant literal
+replacement in order, respecting the expected count, to that real source
+file at its base commit. These post hoc file projections omit all other
+state. For each named line range, save its text and compare a restored
+lookup with an isolated interpreter reading the new bytes. Keep an unrelated
+binding. Report both total ranges and distinct (before digest, after digest,
+first line, last line) tuples. Coverage is conditional on the path overlap.
+There are no agent scores or timing-position claims from this exercise.
+
+## Index granularity
+
+On every selected primary package, compare a separate Python script, one
+saved package-wide syntax query and the file-level call index. Check direct
+and attribute calls. For each package, run three independent sequences of
+initial indexing, unchanged reuse, a Markdown addition, a Python addition
+without a call, a new caller and a changed caller. Randomize engine order by
+a stable hash per step and repetition. Include validation and storage. Count
+CPU time for the host and its direct child, plus wall time. First take each
+package's median across repetitions, then the median across packages. Require
+all three result digests to agree. This post-freeze systems experiment
+compares cache granularity. The model study retains its original whole-query
+representation and its original code hashes.

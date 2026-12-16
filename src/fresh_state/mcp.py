@@ -1,6 +1,7 @@
 """Minimal, synchronous Model Context Protocol server over stdio."""
 import json
 
+from .index import dispatch
 from .wire import response
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
@@ -23,6 +24,9 @@ def definitions(allow_edits):
              "read(relative_path), glob(pattern), call_lines(source, name) and comprehensions. "
              "The last expression is returned. No shell or writes. Set refresh=false to refuse stale values.",
              schema({"code": STRING, "refresh": BOOL}, "code")),
+        tool("callers", "Index call lines by Python name, checking file membership and source bytes. "
+             "Returns paths, line numbers, per-file work and the complete edit token map.",
+             schema({"symbol": STRING, "pattern": STRING, "refresh": BOOL}, "symbol")),
         tool("compact", "List saved computations, dependencies and evidence states after a context reset.",
              schema({})),
         tool("inspect", "Check a saved name without recomputing it.", schema({"name": STRING}, "name")),
@@ -87,7 +91,7 @@ class Server:
                 if type(value) is not {"string": str, "object": dict, "boolean": bool}[kind]:
                     return error(rid, -32602, "Invalid argument type")
             try:
-                value = self.workspace.request(name[6:], **fields)
+                value = dispatch(self.workspace, name[6:], **fields)
                 text = json.dumps(response(name[6:], value), allow_nan=False)
                 failed = False
             except Exception as exc:

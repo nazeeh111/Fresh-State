@@ -5,6 +5,7 @@ import sys
 
 from . import Workspace
 from .demo import demo
+from .index import dispatch
 from .wire import response
 
 
@@ -13,7 +14,7 @@ def handle(workspace, line):
         request = json.loads(line)
         if not isinstance(request, dict):
             raise ValueError("expected a JSON object")
-        result = workspace.request(**request)
+        result = dispatch(workspace, **request)
         return {"ok": True, "result": response(request["op"], result)}
     except Exception as exc:
         return {"ok": False, "error": type(exc).__name__, "detail": str(exc)}

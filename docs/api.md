@@ -49,6 +49,37 @@ new file use a null before value. Existing targets must have been read. An
 implicit refresh never authorizes a pending edit. Old revisions expire even
 when the computed value happens to be equal.
 
+## File-level call index
+
+The Python `CallIndex` API, the JSONL `callers` operation and the MCP tool
+`fresh_callers` run the same query. Each file, even one without a hit, has a
+separate saved parse. Each result includes `calls`, a map of relative paths
+to matching line numbers, a breakdown of `work`, and one aggregate token
+covering the entire query. Use the returned `tokens` and `proof` with edit.
+
+```python
+from fresh_state import Workspace
+from fresh_state.index import CallIndex
+
+index = CallIndex(Workspace(".", "review"), "old_rate", "**/*.py")
+receipt = index.get()
+print(receipt["calls"], receipt["work"])
+# Review the actual source and prepare entire replacement texts.
+# index.edit(receipt, {"module.py": replacement})
+```
+
+These operations are also available through the headless protocol.
+
+```jsonl
+{"op":"callers","symbol":"old_rate","pattern":"**/*.py"}
+```
+
+Reserved bindings named `fs_files_*`, `fs_calls_*` and `fs_callset_*`
+hold the membership, per-file results and aggregate. Redefining one can make
+a query fail. The query refuses unparsable input. A path deletion removes it
+from the next result. Its previous binding can remain in the local store.
+Static call names alone cannot distinguish two imports with the same name.
+
 ## Supported Python
 
 Each assignment saves an expression and its observed dependencies. Rebinding

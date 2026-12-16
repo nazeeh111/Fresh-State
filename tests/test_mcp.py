@@ -29,7 +29,7 @@ class MCP(unittest.TestCase):
     def test_mcp_read_only(self):
         self.assertIn("error", self.rpc("tools/list"))
         self.start()
-        self.assertEqual(len(self.rpc("tools/list")["result"]["tools"]), 5)
+        self.assertEqual(len(self.rpc("tools/list")["result"]["tools"]), 6)
         self.assertFalse(self.call("run", code="x=3")["result"]["isError"])
         self.assertIn("error", self.call("edit", tokens={}, changes={}))
         self.assertIn("error", self.call("get", name="x", refresh="false"))

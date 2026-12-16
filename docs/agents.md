@@ -18,6 +18,7 @@ Other stdio clients can launch the same command and arguments. See the
 and [tools protocol](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).
 
 * `fresh_run` saves analysis code. Use `read`, `glob`, pure helpers and assignments.
+* `fresh_callers` locates a symbol in Python calls and returns one token map for a guarded edit.
 * `fresh_compact` lists names and checked states. Reconnect with the original root
   and session to recover after compaction or process loss.
 * `fresh_inspect` diagnoses a single binding. `fresh_history` returns earlier observations.
