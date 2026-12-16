@@ -1,0 +1,73 @@
+{
+  "clusters": 24,
+  "available": 44,
+  "target": 24,
+  "tasks": "85e03275a6956d84b314f9be195065bdda15836724338dc00072f98bf38c63a7",
+  "planned_episodes": 1920,
+  "pilot_episodes": 300,
+  "pilot_effects": [
+    0.20000000000000007,
+    0.09999999999999998,
+    0.3,
+    0.30000000000000004,
+    0.30000000000000004
+  ],
+  "pilot_cost_seconds": {
+    "unmanaged": 25.32392258748,
+    "selective": 31.600208627439997
+  },
+  "pilot_reference_completion": 0.52,
+  "pilot_cluster_sd": 0.0894427190999916,
+  "planning_sd": 0.2,
+  "useful_absolute_change": 0.15,
+  "arms": [
+    "fresh",
+    "unmanaged",
+    "notice",
+    "reset",
+    "text",
+    "selective",
+    "fresh_guard",
+    "use_only"
+  ],
+  "branches": [
+    "unchanged",
+    "irrelevant",
+    "caller",
+    "concurrent",
+    "live"
+  ],
+  "max_decisions": 3,
+  "max_total_tokens": 600,
+  "model_sha256": {
+    "SMOL": "b179c9523d0e6a0f98a330c7562b682750a6f8c8c15e5bc70ea373728110db53",
+    "QWEN": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa"
+  },
+  "decoding": "greedy one-token, no reasoning generation",
+  "primary": "selective minus unmanaged, all assigned branches and models equally weighted",
+  "policy": "validate on use and pre-write, refresh only provably pure stale dependencies, refuse unknown",
+  "intervals": "paired cluster percentile 95%, 20000 resamples, seed 20261216",
+  "files": {
+    "study/actions.py": "e911bbcd5eee88828ccd76e207ead7a72e6ef1ebda3eaa2be722592a6aee99a3",
+    "study/integrity.py": "0329432d9c15e37268e0717ad097f73a96e9fd36ef48658047a80ff3c0ce2809",
+    "study/loop.py": "a02abd4307b9670ee6114547bd64c75c2ada0ef2347db75b3c43abbcc66fcd27",
+    "study/choice.py": "9c4b91967b0e3ab135d46c11a0569a1abdbf0eb195525f32b80398f27c4d691c",
+    "study/choice.cpp": "ca0a5cf66f5a4d2277ef12510577ff96ce48e27c06715113c633b6b3aed9aa26",
+    "study/grader.py": "72a7f8cf3ae362b4347054b325ab115357adbecf927734347868bbd122c1d087",
+    "study/run.py": "7c506bf2ad3a134cf359a739600a2ca6496bb4d7df8e01e84c66a7a3e61ed518",
+    "study/scan.py": "3702a35f7ccff4f0fe4ecbbb0a1134c531e4a680a7fd379934f866bff26f0307",
+    "study/sources.py": "713ef295e6b07bb69640c4e45f709ba0153ed2d51b074cb200db3b80a64eea65",
+    "study/sources.json": "99ab2ede05105f4a3b7a9570063ca3f11e7833f48d07da9bc3b384e8a7142420",
+    "study/protocol.md": "a83704273c251f72f1a74e2da1e2a327607e9fc9003885f0dc35481d6d466ef9",
+    "study/design.py": "b32eac40bf54d555497679f727044c897e07a9cec9eafe9d13a74cfdeac484ac",
+    "src/fresh_state/engine.py": "cd098433e32d3f7228e88c8ceccb6d6f17e1368fd4118f763fd4749386e73879",
+    "src/fresh_state/__init__.py": "c2918703bab76620e8486b0530a2f0eee16cc8260e43385c89374e9e19ce8af0",
+    "src/fresh_state/files.py": "0da82c7a16f7f1bb6a636cc85beadde811bf946014eafcd3a65ded8d5eddf7ff",
+    "src/fresh_state/storage.py": "9ffd5a4ee3b317c7f117d709562f06cc30d3b4b3b59482d8ff0be8bfc41de566",
+    "src/fresh_state/language.py": "6b47c940827b66c881ff2b96fd769b905fe358122fe9026c328c90e51c64a050",
+    "evidence/pilot/QWEN.choices.jsonl": "792980d17e69cc5a3d9c244de16ea63c29e0de96ad9aff167d84a107a88c60a9",
+    "evidence/pilot/QWEN.episodes.jsonl": "a5f47fb1648840e525179b8919bc83e0af87281a457bcc919c9e7cda2f168a75",
+    "evidence/pilot/SMOL.choices.jsonl": "a351ea5c3c26792c51ba00115d38c4cb8fedbfc03295af31f6d950ba158fc444",
+    "evidence/pilot/SMOL.episodes.jsonl": "32cb8ce66ad63892717e58461f818f0785177155c7c458e18413b3b17408eb59"
+  }
+}
