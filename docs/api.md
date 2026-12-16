@@ -28,7 +28,7 @@ print(receipt["value"].keys())
 
 `fresh-state serve` reads newline-delimited JSON. One response arrives for
 each line with either `ok` and `result`, or `ok=false`, `error` and `detail`.
-The Python method `Workspace.request(op, **fields)` accepts the same fields.
+The Python method `Workspace.request(op, **fields)` accepts the fields in the table. The client-level `callers` operation uses the separate `CallIndex` API below.
 Python exceptions propagate through this method.
 
 | Operation | Fields | Result |
