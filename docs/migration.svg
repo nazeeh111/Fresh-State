@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="242" viewBox="0 0 944 242" role="img" aria-labelledby="title desc">
+  <title id="title">One new caller, one new parse</title>
+  <desc id="desc">A recursive Python file query finds clients/b.py after indexing. Fresh State reuses the analyses of clients/a.py and rates.py, parses only clients/b.py and refuses the old edit.</desc>
+  <rect width="944" height="242" rx="12" fill="#102d31"/>
+  <g font-family="system-ui, -apple-system, sans-serif" fill="#e8f4ed">
+    <text x="30" y="36" font-size="20" font-weight="600">One new caller, one new parse</text>
+    <text x="914" y="36" font-size="16" text-anchor="end" fill="#b1d6c6">2 files → 3 files</text>
+    <path d="M30 54H914" stroke="#466065"/>
+    <g font-size="15" fill="#abc9c3">
+      <text x="31" y="81">Saved index</text>
+      <text x="375" y="81">After the collaborator’s edit</text>
+      <text x="736" y="81">Action</text>
+    </g>
+    <g font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="17">
+      <g>
+        <text x="31" y="114">clients/a.py</text>
+        <text x="375" y="114">clients/a.py</text>
+        <text x="31" y="182">rates.py</text>
+        <text x="375" y="182">rates.py</text>
+      </g>
+      <text x="375" y="148" fill="#ffd17e">clients/b.py</text>
+    </g>
+    <g stroke="#6fa6a1" stroke-width="1.5" fill="none">
+      <path d="M187 108H342m-7 -5 7 5-7 5M187 176H342m-7 -5 7 5-7 5"/>
+      <path d="M539 108H699M539 176H699"/>
+      <path d="M539 142H699" stroke="#d59f57" stroke-dasharray="4 4"/>
+    </g>
+    <circle cx="718" cy="108" r="4" fill="#8be7b5"/>
+    <circle cx="718" cy="176" r="4" fill="#8be7b5"/>
+    <path d="M713 142h10m-5-5v10M343 142h10m-5-5v10" stroke="#ffd17e" stroke-width="2.3" stroke-linecap="round"/>
+    <g font-size="16" font-weight="500">
+      <text x="736" y="114" fill="#8be7b5">Reuse</text>
+      <text x="736" y="148" fill="#ffd17e">Parse new file</text>
+      <text x="736" y="182" fill="#8be7b5">Reuse</text>
+    </g>
+    <path d="M30 198H914" stroke="#466065"/>
+    <text x="31" y="225" font-size="15" fill="#c8dfd8">The old edit is refused. Both callers are migrated and the partner discount is preserved.</text>
+  </g>
+</svg>

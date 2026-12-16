@@ -1,0 +1,13 @@
+{"id":"92a6bbba692efb78df6e50f5c0a572335e06ca9996d4fbac7749fdfa4b0f95b1","input":121,"ns":341428593916,"output":44,"over":false,"text":"```python\ndef isheader(elem: Element) -> bool:\n    return elem.tag in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']\n```"}
+{"id":"c40f4ff4469fe55c5123d3a1f838b6aadf0c8f8d069e24d826802700a38d56dc","input":132,"ns":179141143250,"output":29,"over":false,"text":"return elem.tag in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']"}
+{"id":"6e37b7dad5d44d4adcb1820cf7531bbdc29f09876f89e9bd2b51982b62121399","input":106,"ns":98784844208,"output":12,"over":false,"text":"def to_b64(data: bytes) -> str:\n"}
+{"id":"3eeb27f051ae7db607f0c1dba1d72941c69c0534342dfa7397861c6752531280","input":117,"ns":108213070167,"output":15,"over":false,"text":"return base64.b64encode(data).decode(\"ascii\")"}
+{"id":"e016a7e5af22b5add5bf082384d9d50d63386e72aa81e4e0bc6da67337780a6a","input":104,"ns":113730844834,"output":15,"over":false,"text":"return re.sub(r\"[-_.]+\", \"-\", name).lower()"}
+{"id":"6b04779d429efb15d168f65f1caf8f5857785ef3272173a30a01babb9c7a1521","input":112,"ns":161177822458,"output":33,"over":false,"text":"```python\ndef safe_name(name: str) -> str:\n    return re.sub(\"[^A-Za-z0-9.]+\", \"-\", name)\n```"}
+{"id":"119feac55ba2519abe7934f9c53f27ac683c40ec0ca98660cdd4799cc8499321","input":123,"ns":109506523833,"output":18,"over":false,"text":"return re.sub(\"[^A-Za-z0-9.]+\", \"-\", name)"}
+{"id":"d30c8fd37c636a365c98ab7e5e39b028209248b7c53e5d565db3f3d56d908042","input":104,"ns":103048469542,"output":11,"over":false,"text":"def normalize_relative_directory(path: str) -> str:\n"}
+{"id":"38f610492fafe71f4d6cc825db1881015c607405dd6687ddeedc658dcc5a8594","input":116,"ns":99788753291,"output":10,"over":false,"text":"return normalize_relative_path(path) + os.sep"}
+{"id":"dc11f1ee35cd7329509955cd822f72cb36d9031fe1767e46a6f0465bbd18992d","input":112,"ns":84544099792,"output":13,"over":false,"text":"return \"<figcaption>\" + text + \"</figcaption>\\n\""}
+{"id":"073466d945653f3488c1a236546a344388fc5e1d9d83779140f190014373250a","input":101,"ns":84215461041,"output":11,"over":false,"text":"def datetime_to_header(dt: datetime) -> str:\n"}
+{"id":"51db3b524360d5c39eb1ff477c406be3b8ebbcbff3b8d9d089a1a4d79c2a7149","input":112,"ns":76063660458,"output":12,"over":false,"text":"return formatdate(calendar.timegm(dt.timetuple()))"}
+{"id":"ab2e0e2b8cfc18e5ea264338ffdbe3ef32fd0511533f0722b9a8c5352234e058","input":94,"ns":51541810625,"output":12,"over":false,"text":"return _text_width(RE_ANSI.sub('', data))"}

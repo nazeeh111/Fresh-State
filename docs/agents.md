@@ -36,3 +36,25 @@ To exercise the installed server with the TypeScript SDK, run
 `node study/mcp-check.mjs /path/to/node_modules/@modelcontextprotocol/sdk /path/to/bin/fresh-state`.
 The check uses a disposable project, reconnects, rejects an obsolete edit and
 verifies both changed files.
+
+## Unharnessed and other Python kernels
+
+Load the trusted [client helper](../examples/repl_client.py) from your
+installed checkout. Each call launches the same session in its own
+process. The kernel may be compacted or restarted between calls.
+
+```python
+from examples.repl_client import connect
+
+fresh = connect("/absolute/venv/bin/fresh-state", "/absolute/project", "pricing")
+fresh("run", code='def twice(x):\n    return x * 2\nrate = twice(3)')
+receipt = fresh("callers", symbol="old_rate")
+print(receipt["calls"], receipt["work"])
+```
+
+After restart, load the helper again and reconnect using the same three
+arguments. Call `fresh("compact")` to list surviving bindings. Retrieve
+new evidence with `fresh("get", name="rate")` and `fresh("callers", symbol="old_rate")`.
+Do not apply an edit based on the prior inventory alone. The
+[integration check](../study/repl_check.py) exercises two actual upstream
+kernel processes over their protocol.
