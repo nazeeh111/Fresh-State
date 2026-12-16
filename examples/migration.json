@@ -1,0 +1,30 @@
+{
+  "indexed": [
+    "clients/a.py"
+  ],
+  "compacted": 6,
+  "detected": [
+    "glob:**/*.py"
+  ],
+  "obsolete_edit": "rejected",
+  "migrated": [
+    "clients/a.py",
+    "clients/b.py"
+  ],
+  "reused": "stable",
+  "stable": 12,
+  "outputs": [
+    9,
+    23
+  ],
+  "parsed": [
+    "clients/b.py"
+  ],
+  "reused_files": [
+    "clients/a.py",
+    "rates.py"
+  ],
+  "independent_checks": 2,
+  "remaining": {},
+  "collaborator_preserved": true
+}

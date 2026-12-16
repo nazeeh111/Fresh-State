@@ -7,9 +7,7 @@ import csv
 from functools import lru_cache
 import io
 import json
-import math
 from operator import itemgetter
-from pathlib import Path
 import random
 from statistics import fmean, median
 
@@ -255,6 +253,32 @@ def analyze():
                     and condition in ("all", r["branch"])]
             data["groups"][model + "/" + condition] = summarize(part, intervals,
                                                                    detailed=(condition == "all"))
+    # Exploratory standardization to different frequencies of caller changes.
+    # Preserve each package, model and branch within the resampled cluster.
+    affected = {"caller", "concurrent"}
+    data["mixtures"] = []
+    for share in (0., .1, .2, .3, .4, .5, .6, .7, .8, .9, 1.):
+        def weighted(row):
+            mass = share / 2 if row["branch"] in affected else (1-share) / 3
+            return len(BRANCHES) * mass * success(row)
+        policies = {a:[r for r in rows if r["arm"] == a] for a in TEST_ARMS}
+        data["mixtures"].append(dict(
+            share=share,
+            differences={a:intervals.paired(policies["selective"], policies[a], weighted)["delta"]
+                         for a in ("unmanaged", "fresh", "fresh_guard")}))
+    # Exploratory time-matched sensitivity. The reference comes from the pilot.
+    # Charge every logical invocation even if the same prompt was shared.
+    data["serial_sensitivity"] = []
+    baseline = freeze["pilot_cost_seconds"]["unmanaged"]
+    for scale in (1, 2, 4):
+        cap = baseline * scale
+        by_arm = {a:[r for r in rows if r["arm"] == a] for a in TEST_ARMS}
+        def affordable(row):
+            return success(row) if serial(row) <= cap else 0
+        data["serial_sensitivity"].append(dict(seconds=cap,
+            completion={a:intervals.estimate(rr,affordable) for a,rr in by_arm.items()},
+            selective_minus={a:intervals.paired(by_arm["selective"],by_arm[a],affordable)
+                             for a in ("unmanaged", "fresh_guard")}))
     return data
 
 
