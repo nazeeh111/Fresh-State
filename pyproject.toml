@@ -1,0 +1,19 @@
+[build-system]
+requires = []
+build-backend = "build_wheel"
+backend-path = ["."]
+
+[project]
+name = "fresh-state"
+version = "0.1.0"
+description = "Check and refresh saved Python computations in a changing coding workspace"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+fresh-state = "fresh_state.cli:main"
+
+[project.urls]
+Repository = "https://github.com/nazeeh111/Fresh-State"

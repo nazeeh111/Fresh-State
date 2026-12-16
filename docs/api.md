@@ -1,0 +1,96 @@
+# Working with a changing checkout
+
+A session is a data snapshot in a private `.fresh-state` directory. The checkout
+root and the session name are fixed at client startup. Set the working directory
+to a trusted project. Keep the state directory out of source control, shared
+drives, build artifacts and agent logs. It contains code, file contents and up
+to 64 older bindings. The integrity checksum detects accidental damage. Anyone
+who can write this directory can forge a snapshot. Use separate OS accounts or
+containers when principals do not trust each other.
+
+```python
+from fresh_state import Conflict, Workspace
+
+ws = Workspace(".", "pricing")
+ws.run("""
+def callers(symbol):
+    return {p: read(p) for p in glob("src/**/*.py")
+            if call_lines(read(p), symbol)}
+index = callers("legacy_price")
+""")
+receipt = ws.get("index")
+print(receipt["value"].keys())
+# After reviewing each replacement, call ws.edit(receipt, {path: new_text}).
+# On Conflict, inspect the current files and prepare a new plan.
+```
+
+## Headless protocol
+
+`fresh-state serve` reads newline-delimited JSON. One response arrives for
+each line with either `ok` and `result`, or `ok=false`, `error` and `detail`.
+The Python method `Workspace.request(op, **fields)` accepts the same fields.
+Python exceptions propagate through this method.
+
+| Operation | Fields | Result |
+| --- | --- | --- |
+| run | code, optional refresh | Last expression and actions. Assignments persist on success. |
+| inspect | name | Current, stale or unknown with input and binding reasons, without evaluation. |
+| get | name, optional refresh | Checked data copy, token, proof and actions. |
+| compact | | Summary to carry through context compaction. No evaluation. |
+| history | name | Historical observations, never accepted as current evidence. |
+| record | name, value, reason | Save opaque external data. It remains unknown and blocks dependent execution. |
+| fork | session | Copy bindings and alias relationships into a new session with separate tokens. Project files are shared. |
+| edit | tokens, changes | Check revisions and all inputs, apply an explicit edit once and return written hashes. |
+
+An edit uses a map from saved names to their get tokens. Each change maps a
+project-relative path to an object containing `before` (the SHA-256 from
+`proof["file:" + path]`) and `text` (the whole new UTF-8 content). For a
+new file use a null before value. Existing targets must have been read. An
+implicit refresh never authorizes a pending edit. Old revisions expire even
+when the computed value happens to be equal.
+
+## Supported Python
+
+Each assignment saves an expression and its observed dependencies. Rebinding
+a name invalidates its consumers. On demand, valid data are reused. A stale
+pure expression is evaluated against current inputs, refreshing its dependencies
+as needed. A missing or inaccessible dependency can prevent evaluation.
+A read with `refresh=False` refuses stale evidence. `inspect` diagnoses the
+reason without returning an old value as though it were current.
+
+Use functions without annotations, defaults or decorators, conditionals,
+for loops, comprehensions, ordinary arithmetic, strings and containers.
+Persist scalars, lists, tuples and dictionaries. The wire representation uses
+JSON, so prefer string keys and lists for interoperable results. `read(path)`
+decodes UTF-8. `open(path)` returns an in-memory read stream. `glob(pattern)`
+returns sorted relative files, including recursive ** matches. `call_lines`
+uses Python syntax to locate calls by name or attribute. It does not resolve
+dynamic dispatch or prove that an identifier belongs to a particular import.
+
+Import one name per statement. Local imports are flat Python files at the
+project root, rebuilt from checked source within the same restricted language.
+The pure module subset includes math, statistics, re and json. Calls, helpers,
+imports and nested file reads are observed as they run. Mutable lists and
+dictionaries share identity across snapshots. Mutate at the top level with
+methods such as append or update, or assign a subscript. A mutation marks all
+overlapping roots manual. Changed upstream evidence then requires an explicit
+new definition. Self-reference, arbitrary modules, hidden attributes, effects
+and cyclic values are unsupported. Use external tools separately and record
+their results as unknown when their inputs cannot be established.
+
+## Limits
+
+This is an analysis language for trusted local use. It does not contain
+adversarial Python or limit CPU and memory. Use an external sandbox for untrusted
+agents. Select a minimal checkout with no secrets. Hidden paths, symlinks,
+multiple hard links, private key suffixes, environment files and nonregular
+files are outside the supported view. Other visible files can contain sensitive
+data. Do not send their contents to a model without authorization.
+
+Each operation takes a project lock. This coordinates cooperating clients.
+Direct filesystem writers can race. Files are checked at the start of an edit
+and again before each atomic replacement. A final validation checks observed
+inputs. There is a narrow interval between the last check and rename. Earlier
+writes in a multi-file edit can survive a later conflict. The error lists
+completed targets. Inspect disk before retrying. Use repository-level
+coordination when you require a transaction across multiple writers.

@@ -1,0 +1,40 @@
+"""Headless agent interface. Each request and response is one JSON line."""
+import argparse
+import json
+import sys
+
+from . import Workspace
+from .demo import demo
+
+
+def handle(workspace, line):
+    try:
+        request = json.loads(line)
+        if not isinstance(request, dict):
+            raise ValueError("expected a JSON object")
+        result = workspace.request(**request)
+        return {"ok": True, "result": result}
+    except Exception as exc:
+        return {"ok": False, "error": type(exc).__name__, "detail": str(exc)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["demo", "serve", "request"], default="serve", nargs="?")
+    parser.add_argument("--root", default=".")
+    parser.add_argument("--session", default="main")
+    args = parser.parse_args()
+    if args.mode == "demo":
+        print(json.dumps(demo(), indent=2))
+        return
+    workspace = Workspace(args.root, args.session)
+    if args.mode == "request":
+        reply = handle(workspace, sys.stdin.read())
+        print(json.dumps(reply, allow_nan=False))
+        return 0 if reply["ok"] else 1
+    for line in sys.stdin:
+        print(json.dumps(handle(workspace, line), allow_nan=False), flush=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
