@@ -1,0 +1,31 @@
+\begin{table}[ht]
+\centering
+\caption{Mean tokens, tool time and reconstructed serial time per episode
+(in seconds), followed by raw counts over 240 episodes per policy. Rebuilds
+count repeated outputs, including guard recomputations and new searches after
+a report. Equal counts identical outputs. Use counts episodes with a stale
+path list at lookup. Edit counts applied edits with a stale list. Harm
+uses Equation~\ref{eq:harm}.}
+\label{tab:costs}
+\small
+\setlength{\tabcolsep}{5pt}
+\input{costs}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Policy & Tokens & Tool & Serial & Rebuilds & Equal & Use & Edit & Harm\\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{budget}
+\caption{Verified completion in percent at each token limit, counting
+complete trajectories including retries. Each point uses 120 assignments.
+Horizontal offsets separate the two estimates at each common limit. The
+lines connect measured points. Lower limits truncate the recorded trajectory
+without asking the model to adapt to a new budget.}
+\label{fig:budget}
+\end{figure}

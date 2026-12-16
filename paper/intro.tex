@@ -1,0 +1,42 @@
+\section{Introduction}
+
+A coding agent can spend much of a task learning the shape of a repository.
+Keeping an interpreter alive saves this work. It also makes an old answer
+easy to use. An agent can have a correct understanding of a function, a
+valid list of the callers it has seen, and a failing migration because a
+new caller was added a minute later. Asking whether a cache hit was valid
+at lookup misses an important part of this problem. A file edit can
+depend on that hit long after the answer was returned.
+
+We study three distinct decisions. Which inputs make an observation
+current? When must a plan based on that observation be checked again?
+When is the saved computation expensive enough to justify tracking it?
+Their outcomes can differ. An unchanged answer can be expensive to
+validate. A stale line number can still allow a correct fix. Rejecting
+a bad edit may help only if the agent can afford another turn and uses
+it well.
+
+We contribute an installable workspace for persistent Python analysis,
+with a data-only checkpoint, explicit evidence states and an edit protocol.
+A controlled experiment on actual package trees pairs eight policies
+under the same agent loop. It includes two controls that distinguish
+the effect of retaining calculations from the effect of validating an edit.
+We charge rejected attempts and retain tasks in which the agent never
+consumes saved data. A local counterfactual separates failures that
+correcting an old result could repair from failures of the edit operation
+itself.
+
+The timing of the intervention distinguishes the mechanisms. When a
+caller arrives before lookup, an ordinary fresh script closes the observed
+gap with selective lookup. When a caller arrives after lookup, both need
+another check. We also find a failure in the opposite direction. Reaching
+a previously omitted file can damage the collaborator's work if the tool
+uses an indiscriminate text replacement.
+
+The study deliberately trades task breadth for an inspectable mechanism.
+Two small model families select tools to perform a precise repository
+change. We assess the boundaries of that result with an open-generation
+exercise, an adapted benchmark issue, real file interventions and scripted
+requests to upstream runtime components. The artifact records both
+successful and failed actions. A reader can reconstruct the tables and
+figures from these records offline.

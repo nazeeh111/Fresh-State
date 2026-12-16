@@ -1,0 +1,49 @@
+\subsection{Does the first menu position explain the result?}
+\label{sec:positions}
+
+A striking property of the recorded choices motivated an additional
+experiment. SmolLM2 picked the first letter on all 161 distinct primary
+prompts. Qwen3 did so on 50 of 127. The menu order was shared by policies,
+so the comparison remains paired. Its magnitude could depend on which
+actions happened to occupy that position on these particular tasks.
+
+We therefore counterbalanced the opening menu on the two caller
+conditions. We used the same 24 packages and the same two policies as
+in Equation~\ref{eq:effect}. Starting from the original ordering for a
+package, we cyclically moved each tool through every opening position.
+Later menus kept their original order. We retained the same model
+settings, grader and budgets, including the charge for retries.
+The \href{https://github.com/nazeeh111/Fresh-State/blob/4b81a7a13337bdbb9e7749b0652509153c7124ec/study/order-protocol.md}{follow-up protocol}
+was written after seeing the primary results and before running the
+rotations. This is an exploratory sensitivity check.
+
+\begin{table}[ht]
+\centering
+\caption{Effect of opening menu order on tasks with an added caller.
+Each rotation has 96 matched pairs. Percentage-point gains use the
+two caller conditions only. All four positions remain in the same
+repository block for the combined interval.}
+\label{tab:orders}
+\small
+\setlength{\tabcolsep}{5pt}
+\input{rotations}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Rotation & Selective & Unmanaged & Retries & Gain & 95\% interval & Pairs \\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 576 additional assignments required 188 new model evaluations and
+incurred 90,884 logical tokens across 763 calls.
+Together with the original 192 assignments they produced 384 pairs.
+The conditional gain decreased from 60.4 points under the original
+ordering to 53.6 points across the four orderings (Table~\ref{tab:orders}).
+The balanced gains were 40.1 points for SmolLM2 and 67.2 for Qwen3.
+SmolLM2 also chose the first letter on all 108 new distinct prompts.
+A client that always selects the first option can thus benefit from
+a check it did not decide to request. These results characterize
+the interaction of available tools and client policy. They provide
+little evidence that either model learned when to reuse a result.

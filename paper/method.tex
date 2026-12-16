@@ -1,0 +1,201 @@
+\section{A paired experiment at fixed model budget}
+\label{sec:method}
+
+The estimand is a difference in the probability that an agent finishes an
+assigned edit correctly under a fixed decision and token allowance. The
+experiment varies how the client supplies saved analysis and protects an
+edit. A separate CPU experiment varies how much analysis is saved together.
+We fixed the policy, package list, sample rule, counters and grading code in
+a public \href{https://github.com/nazeeh111/Fresh-State/commit/541ea98c42234990753583b7bcef007f0477bbee}{design commit}
+before collecting held-out model decisions.
+
+\subsection{Repositories, task and continuations}
+
+We obtained Python source at immutable Git revisions. A package projection
+contains UTF-8 Python files smaller than 512,000 bytes, omitting hidden
+paths and test directories. We require parseable source. The selection
+program looks for a single top-level definition with at least one direct
+call, a restricted spelling and at most 80 occurrences as an identifier.
+It favors names with several calls, breaking ties deterministically. Given
+identifier \(x\), the instruction asks for a package-wide rename to
+\texttt{v2\_}\(x\), preserving comments, strings and all other text. This
+is a lexical contract. It does not require the agent to infer which of
+two identically spelled methods is the right one. A deliberately broader
+substring search produces candidate paths. A separate project identifier
+is used to check the origin of the plan.
+
+Five pilot repositories are excluded from testing. We order 44 remaining
+eligible packages by a fixed hash of the repository slug and take the
+planned 24. These include an SQL parser, a Markdown site generator, a test
+framework, HTTP libraries and packaging tools. Held out means absent from
+pilot inference. Training-set membership is unknown. The package list is a
+convenience sample of public projects (Appendix~\ref{sec:packages}). Each package contributes a single
+task, limiting independence to at most 24 clusters.
+
+For each family and package, four controlled continuations begin with the
+same visible report, identifier, file bytes and analysis state appropriate
+to the policy. Each managed continuation gets its own fork. Checksums verify
+the common prefix, and the driver restores the initial files between trials.
+The first continuation leaves the tree unchanged. The second adds an
+unrelated note, with its Python or Markdown extension set by a fixed hash.
+A Python note can expand the query without adding a caller. In the third,
+a new module calls a callback named after the selected function and applies
+a partner adjustment. The callback is passed as a parameter. This tests
+lexical coverage without requiring package imports.
+The addition occurs after indexing. In the fourth, a second process makes
+that addition after planning and before the first edit. The barrier fixes
+the ordering even on a busy machine. The contributor's comment contains
+the old spelling and must survive the migration.
+
+The fifth continuation starts cold. The agent can inspect a source
+example, find references, perform a package-wide identifier edit or make
+a text substitution. It receives no instruction to reuse prior work.
+Each episode has equal weight, including those that obtain no saved result.
+This mixture gives each condition probability \(1/5\), a design choice.
+The frequency in a typical team is unknown.
+
+\subsection{Matched loop and policy}
+
+The models are SmolLM2-135M-Instruct in Q4\_1 form~\cite{smol} and
+Qwen3-0.6B in Q4\_K\_M form~\cite{qwen}, running locally through
+llama.cpp~\cite{llama}. The host ran macOS 27.2.1 on Apple Silicon.
+We used CPython 3.14.7, Apple Clang 21 and a release build with
+Accelerate and BLAS enabled. Each inference worker used one CPU
+thread, no accelerator offload and an empty attention cache for each
+new prompt.
+The harness uses the same system instruction, prompt template within each
+family, action vocabulary, termination rules and limits across arms.
+SmolLM2 uses its ordinary chat format and Qwen3 its non-thinking prefix.
+There is no generated reasoning trace. The runner selects the highest-logit
+allowed single-letter action. Order is permuted by a hash of package and
+turn and held fixed across arms and models. This makes the agent a tool
+selector. The tools perform the token rewrite and control file access.
+
+Given a report, the agent can edit identifiers in the matching files, issue
+a full search and rename, replace literal text in the matching files or
+inspect an example. The last action exposes an excerpt and leads to another
+decision. A direct full search performs its own discovery without reading
+the saved report as an edit plan. Every policy checks the previous contents
+of known edit targets. Policies with a second check can reject an obsolete
+indexed plan and return control to the agent. The next choice can differ
+from the first. An applied edit ends the episode. The agent never sees
+the grader.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Policies in the same loop. The first six also appear in the pilot.
+The final two separate validation at use from protection at edit time.
+All controls have access to the same full search action.}
+\label{tab:arms}
+\begin{tabular}{@{}lp{.685\linewidth}@{}}
+\toprule
+Policy & Treatment of an indexed request \\
+\midrule
+Fresh script & Launch a new interpreter and run the reusable discovery script.\\
+Unmanaged & Keep the original Python objects until explicitly superseded.\\
+Notice & Keep the objects and display a workspace revision notice.\\
+Reset & Discard both results on a revision and rebuild when requested.\\
+Text & Regenerate a serialized discovery report from disk each turn.\\
+Selective & Check dependencies on demand and revalidate the receipt at edit time.\\
+\midrule
+Fresh guard & Run the fresh script again before applying an indexed edit and refuse if its output changed.\\
+Use only & Use the selective lookup, omitting the extra receipt check before applying an indexed edit.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:arms} defines the controls. The selective rule uses only the
+requested binding, its recipe class, the observed graph and fingerprints
+available at use. The decision is to retain a current result, refresh a stale
+pure result or refuse unsupported evidence. Neither a future intervention
+label nor a grade enters that rule. The extra edit check uses evidence
+available at the later edit. The revision notice and reset receive a
+generic signal of a change, without its relevance. The benchmark never
+requires use of a saved object as a condition for inclusion.
+
+\subsection{Costs, grading and uncertainty}
+
+An episode may use at most three decisions and 600 input plus output
+tokens. A prompt spans at most 512 tokens including the answer. The
+worker tokenizes before prefill and rejects a request that cannot fit.
+A failed attempt costs a turn. Identical prompts in a family and phase
+are evaluated once, then branched deterministically. We debit each logical
+invocation at full cost. We also debit the full initial analysis to each
+warm continuation, even when the physical work was shared. Tool time
+includes the policy-specific restore and the session fork for the
+two tracked arms. We estimate serial time by adding tool wall time
+and the measured model duration of each logical invocation. Model loading,
+workspace preparation, intervention scheduling and independent grading
+are outside this estimate. Time on a shared machine is load sensitive.
+The fixed resource in this experiment is the joint model allowance.
+We additionally compare observed consumption and the time to obtain
+verified completions.
+
+A clean Python process reconstructs the starting tree with collaborator
+edits, finds exact identifier tokens independently and constructs the
+required bytes by applying changes from right to left. It checks syntax,
+file membership, exact transformed content and preservation of everything
+else. It neither imports the candidate package nor relies on tool claims.
+The main outcome is deliberately narrower than a passing project test
+suite. We include a separate regression-tested issue in
+Section~\ref{sec:external}.
+
+To audit a failure, the grader reconstructs the matching paths twice,
+at use and immediately before the attempted edit. It then repeats the
+chosen transformation with just the paths corrected. There is at most
+one applied attempt per episode. Let \(U_i\) indicate reuse of saved
+paths on that attempt and \(W_i\) indicate that the same attempt had a
+wrong path list at application. Both are zero without an applied attempt.
+Let \(Y_i\) indicate verified completion and \(Y_i^{*}\) completion of the
+same transformation with fresh paths. We count
+\begin{equation}
+ H_i = U_i W_i (1-Y_i)Y_i^{*}.
+ \label{eq:harm}
+\end{equation}
+For example, a literal substitution that would corrupt the partner's
+comment even on the right paths is excluded. This local counterfactual
+holds the action fixed. It cannot estimate what a model would have
+chosen with a different prompt. We also count equal recomputations by
+comparing each regenerated result with its immediately preceding digest.
+Equality can be determined in hindsight even when a check was warranted.
+
+\paragraph{Pilot and stopping rule.}
+The 300 pilot episodes yielded an unmanaged completion fraction \(p_0=0.52\)
+and mean estimated serial times \(c_0=25.32\) and \(c_1=31.60\) seconds
+for unmanaged and selective respectively. Matching completions per second
+would require a gain of \(p_0(c_1/c_0-1)\), about 12.9 percentage points.
+Rounding upward to the next 2.5 points with a five-point floor gave the
+frozen useful difference \(\delta=0.15\). This is a workload-specific
+utility threshold.
+
+Let \(s\) be the standard deviation across pilot repositories of the paired
+difference averaged over families and conditions. We used the approximate
+upper planning value \(s_p=\max(0.20,s\sqrt{4/\chi^2_{4,0.10}})\), with
+\(s=0.0894\) from five pilots. A normal approximation targeting 80\% power
+at two-sided level 0.05 gave
+\begin{equation}
+ n=\min\left(44,\max\left(24,
+ \left\lceil (z_{.975}+z_{.80})^2 s_p^2/\delta^2 \right\rceil
+ \right)\right)=24.
+ \label{eq:plan}
+\end{equation}
+The 24-repository floor binds. The approximation with so few pilots is a
+planning device and gives no guarantee about realized precision.
+
+\paragraph{Paired analysis.}
+For repository \(j\), model family \(m\), condition \(b\) and arm \(a\),
+let \(Y_{jmba}\) indicate a verified completion. The primary comparison
+uses selective \(s\) and unmanaged \(u\),
+\begin{equation}
+ \widehat\Delta_{s,u}=\frac{1}{n}\sum_{j=1}^{n}
+ \left[\frac{1}{10}\sum_{m=1}^{2}\sum_{b=1}^{5}
+ (Y_{jmbs}-Y_{jmbu})\right].
+ \label{eq:effect}
+\end{equation}
+We resample the \(n\) repository blocks with replacement 20,000 times using
+seed 20261216. Each block retains all conditions, families, arm matches and
+retries. We report the 2.5 and 97.5 percentiles. For complete agreement we
+also give a one-sided exact sensitivity bound on repository discordance.
+Other contrasts and resource curves are descriptive. Replaying the same
+decision is never counted as another independent success.

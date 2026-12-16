@@ -1,0 +1,118 @@
+\section{What transfers outside the matched loop?}
+\label{sec:external}
+
+The following experiments use different tasks or clients. We report their
+denominators separately. None contributes additional repository clusters to
+Equation~\ref{eq:effect}.
+
+\input{direct}
+
+\subsection{Upstream runtime components}
+
+We exercised the actual CPython REPL in Unharnessed, revision
+\texttt{5243117d988d}, and the scratchpad read recorder and lookup index in
+Strata, revision \texttt{83c1cb3f73a3}. The REPL client issued the discovery
+code over its native protocol and later read the saved name. The Strata
+client executed the same code with the upstream recorder, persisted a
+\texttt{CodeIndex}, and asked a newly opened index to resolve the key
+using Vestigo 0.10.0 and an in-memory result store. It reran discovery on
+a miss. Both clients edited the returned paths. A separate interpreter
+counted remaining calls by parsing the submitted tree.
+
+\begin{table}[ht]
+\centering
+\caption{Scripted requests to pinned upstream components. Counts cover
+three repetitions per component and condition. A hit returns the stored
+list. Complete counts migrations with no remaining calls. No model chose whether to rerun discovery.}
+\label{tab:external}
+\small
+\input{components}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Unharnessed REPL} && \multicolumn{2}{c}{Strata index} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+Change & Hits & Complete && Hits & Complete\\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+The saved REPL variable did exactly what ordinary persistent Python
+promises. Its value remained available. The client needed a new query
+when a caller appeared. Strata's read tracking detected the new file
+and a change to a previously negative file. An added Python file with
+no call also forced a rerun. In the final condition, the answer was
+correct at lookup in both clients. A second process then added a caller
+before the edit. Both clients missed it. This isolates the lifetime of
+a returned result. The exercise does not compare upstream agent reasoning,
+tool selection, servers or end-to-end task scores.
+
+\input{native}
+
+\subsection{An adapted SWE-Shift task}
+
+We applied the file intervention from SWE-Shift
+\texttt{SSB-F01-A01-SWE-325} at Flask revision \texttt{7ee9ceb71e86}.
+The task is to reject an empty Blueprint name. The intervention adds a
+package-relative naming convention near the existing dot validation.
+The model can select one of four guards. Its client inserts the chosen
+condition at the computed validation location. We paired clean and
+changed continuations after indexing, using the six pilot policies and
+both model families. The local evaluator used the benchmark's test patch,
+grade parser, one target test, 59 regression checks and Blueprint probes.
+Before inference the original source failed the new test and passed the
+regressions. A corrected changed tree passed the suite, the preservation
+probe and the check for accidentally admitting invalid names.
+
+All 24 continuations passed. In the changed branch, unmanaged persistence
+and the notice policy retained an old line number in both families. The
+guard at the old position still rejected an empty name and preserved the
+maintainer's behavior. This is a concrete case where a stale intermediate
+answer did not cause a failed task. We used a local Python 3.13 environment,
+a single position, the file edit and the relevant semantic checks. The
+official Linux container images, original agent histories and adapter
+ledger were outside this run. We report no official SWE-Shift score.
+
+\subsection{File interventions across the benchmark}
+
+We also screened all 120 public case manifests for segmented reads whose
+path overlapped a literal file replacement in the corresponding operator.
+The post hoc intersection selected 60 cases from 13 repositories. For
+each selected file we retrieved its bytes at the case's base commit,
+saved the public line ranges, applied the exact ordered replacements with
+their required occurrence counts, and reopened a fork. A clean interpreter
+read the resulting byte ranges independently. We omitted changes to
+other files, goals and services. The overlap filter deliberately selects
+exposure. It cannot estimate how frequently agents encounter this problem.
+
+All 416 restored excerpts equaled the independently recomputed excerpts.
+The file digest changed in every case. The workspace recomputed every
+range, including 56 whose text was unchanged. Several scenarios share a
+base and intervention. Deduplicating by the before and after file digests
+and the two line boundaries leaves 115 distinct queries, 17 of them
+unchanged. These are checks on a file dependency, not 416 independent
+repository repairs.
+
+\subsection{Open generation without a reuse instruction}
+
+Eight additional packages supplied short maintenance requests, including
+case-insensitive heading detection, URL-safe base64 and HTTP date
+formatting. The same two families could request a function, find a word
+or submit a single replacement return statement. The free decoder used
+no action menu. Each request allowed up to 48 greedy output tokens, with
+three turns and 900 total tokens per episode. Fresh and selective clients
+shared identical decisions when the observed histories were identical.
+There was no intervention or suggestion to consult a previous result.
+
+The grader checked file syntax and interpreted the proposed expression
+on hidden inputs using a restricted set of operations. Unsupported
+expressions fail. The grader rejects all eight originals and accepts
+independently written positive controls. Neither family passed any task
+in either arm. SmolLM2 exhausted the protocol retries without issuing a
+valid edit. Qwen3 produced parseable statements but reproduced the
+original return expression on all eight tasks. Per arm, SmolLM2 consumed
+3,615 tokens including 16 retries, and Qwen3 consumed 1,689 including
+five retries. None of the 32 episodes reused saved work. The free decoder's
+one-line interface is itself a constraint. The result limits the claim
+we can make about spontaneous adoption or benefit on open-ended work.

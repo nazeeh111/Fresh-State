@@ -1,0 +1,40 @@
+\section{Relationship to prior work}
+
+\paragraph{Interactive state.}
+Fine-grained notebook lineage connects program analysis to the risk of
+reading stale symbols~\cite{nbsafety}. IPyflow tracks relationships between
+symbols and cells, supports opt-in reactive execution and persists dependency
+metadata for later sessions~\cite{ipyflow}. Those capabilities make
+selective execution an established starting point. The additional question
+here is what an agent may safely do with a plan based on a value already
+returned, especially when a file outside the old result set has appeared.
+
+\paragraph{Build systems.}
+The distinction between deciding what to rebuild and scheduling the work
+is central to the analysis of incremental builds~\cite{build}. Pluto supports
+dynamic dependencies and fine-grained file requirements~\cite{pluto}.
+The observed query set in Equation~\ref{eq:current} is a dependency of that
+kind. Our language trades generality for inspectable replay constraints.
+The application combines this familiar mechanism with alias-preserving
+session data, historical evidence and a separate condition on the use
+of an old answer in a repository edit. We make no claim of a new general
+incremental computation algorithm.
+
+\paragraph{Coding agents.}
+Executable code as an action interface lets a model build new tools from
+Python~\cite{codeact}. Unharnessed provides a persistent CPython environment
+with a surrounding agent loop~\cite{unharnessed}. Strata connects notebook
+execution to content-addressed artifacts and can track the files and
+directories read by scratchpad code~\cite{strata}. Our direct experiments
+exercise their upstream components under a fixed client. The behavior of
+their complete agents may differ.
+
+SWE-bench grounds agent evaluation in repository issues and executable
+checks~\cite{swebench}. SWE-Shift extends evaluation to paired continuations
+under mid-task changes~\cite{shift}. We use its distinction between a
+common prefix and different continuations and additionally test unrelated
+changes and the narrower gap between reading and editing. The primary
+task is deliberately restricted enough to inspect every proposed edit
+and its counterfactual. We report the costs of the resulting decisions
+alongside their success, following the motivation for cost-aware agent
+evaluation~\cite{agents}.

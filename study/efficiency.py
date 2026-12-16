@@ -87,11 +87,80 @@ def decisions(rows):
     return dict(attempted_action=initial, counts=outcomes)
 
 
+def crossover(selective, unmanaged):
+    """Lowest caller share after which selective has at least equal throughput.
+
+    Each arm supplies (success on other tasks, success on arrivals,
+    seconds on other tasks, seconds on arrivals). Cross multiplication gives
+    a quadratic because all times are positive. Use the final upward root.
+    """
+    s0, s1, c0, c1 = selective
+    u0, u1, b0, b1 = unmanaged
+    require(min(c0,c1,b0,b1)>0, "throughput requires positive times")
+    a = (s1-s0)*(b1-b0) - (u1-u0)*(c1-c0)
+    b = (s1-s0)*b0 + s0*(b1-b0) - (u1-u0)*c0 - u0*(c1-c0)
+    c = s0*b0-u0*c0
+    def net(q):
+        return (a*q + b)*q + c
+    if s1*b1 < u1*c1:
+        return None
+    start = 0.
+    if c >= 0:
+        if a <= 0:
+            return 0.
+        vertex = -b / (2*a)
+        if not 0 < vertex < 1 or net(vertex) >= 0:
+            return 0.
+        start = vertex
+    end = 1.
+    for _ in range(50):
+        mid = (start + end)/2
+        if net(mid) < 0:
+            start = mid
+        else:
+            end = mid
+    return end
+
+
+def exposure(rows, sample, threshold):
+    """Post hoc standardization, preserving the matched cost/outcome pairing."""
+    arms = ("selective", "unmanaged")
+    vectors = []
+    for name in arms:
+        cells = []
+        for exposed in (False, True):
+            group = [r for r in rows if r["arm"] == name and
+                     (r["branch"] in {"caller", "concurrent"}) == exposed]
+            totals = rollup(group, sample.ids)
+            denominator = len(group) / len(sample.ids)
+            cells.append(([v/denominator for v in totals["passes"]],
+                          [v/(1e9*denominator) for v in totals["serial_ns"]]))
+        vectors += [cells[0][0], cells[1][0], cells[0][1], cells[1][1]]
+
+    def evaluate(sampled):
+        s,u = sampled[:4], sampled[4:]
+        require(s[0]==u[0] and s[1]-u[1]>=threshold, "invalid exposure assumptions")
+        return threshold/(s[1]-u[1]), crossover(s,u)
+
+    n = len(sample.ids)
+    full = [sum(x)/n for x in vectors]
+    target, parity = evaluate(full)
+    draws = [evaluate([sum(draw(v))/n for v in vectors]) for draw in sample.take]
+    require(parity is not None and all(t is not None for _,t in draws),
+            "no throughput crossing for one or more samples")
+    return dict(useful_gain_share=estimate(target,[q for q,_ in draws]),
+                serial_parity_share=estimate(parity,[t for _,t in draws]),
+                cells={arm:dict(other_success=full[i], caller_success=full[i+1],
+                                other_s=full[i+2], caller_s=full[i+3])
+                       for arm,i in zip(arms, (0,4), strict=True)})
+
+
 def analysis():
     rows, tasks, _, design = validated()
     sample = Intervals([t["key"] for t in tasks])
     result = dict(freeze=key(design), units=dict(tokens="per 10,000 tokens", serial_ns="per 1,000 s"),
                   groups={})
+    result["exposure"] = exposure(rows, sample, design["useful_absolute_change"])
     for family in ("all", *MODELS):
         part = [r for r in rows if family in (r["model"], "all")]
         result["groups"][family] = dict(throughput=efficiency(part, sample), **decisions(part))

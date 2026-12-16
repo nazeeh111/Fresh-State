@@ -1,0 +1,35 @@
+\begin{table}[ht]
+\centering
+\caption{Verified completions out of 48 in each condition. Guard denotes
+the guarded fresh script, and Use only removes the final dependency
+check from selective. All policies have the same full-search option.}
+\label{tab:cells}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\input{branches}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Condition & Fresh & Unmanaged & Notice & Reset & Text & Selective & Guard & Use only\\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Paired differences relative to each comparison policy. Wins count
+pairs solved only by selective, losses the reverse. The completion change
+is in percentage points. The final two columns measure the change in mean
+model tokens charged per assigned episode.}
+\label{tab:pairs}
+\small
+\input{contrasts}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Comparator & Wins & Losses & Change & 95\% interval & Tokens & 95\% interval\\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}

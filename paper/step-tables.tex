@@ -1,0 +1,34 @@
+\begin{table}[ht]
+\centering
+\caption{Completion in percent when stopping after at most one, two or
+three decisions. Each bracket is the 95\% repository interval. The same
+unsuccessful and zero-reuse assignments remain in every denominator.}
+\label{tab:turns}
+\small
+\input{turns}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & One decision & Two decisions & Three decisions\\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exploratory caps on estimated serial seconds. Completion
+percentages include all model calls and tool time. Change is selective
+minus unmanaged, in percentage points. The time caps are multiples of
+the pilot unmanaged mean.}
+\label{tab:serial}
+\small
+\input{timecaps}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Seconds & Unmanaged & Fresh & Fresh guard & Selective & Change & 95\% interval\\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}

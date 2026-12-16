@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import math
+import re
 from statistics import median
 
-from .analyze import EVIDENCE, Intervals, require, supplements
+from .analyze import EVIDENCE, Intervals, require, supplements, validated
 from .choice import ROOT, key, records
 from .design import verify, pool
 from .granularity import validate, OUT, STAGES
@@ -239,6 +242,42 @@ def budget_plot(data):
     return picture.tex()
 
 
+
+def workload_plot(data):
+    """Completion change as the combined share of early and late arrivals varies."""
+    graph = Drawing(445, 149)
+    x = lambda probability: 27 + 292*probability
+    y = lambda effect: 32 + 131*effect
+    for tick in (0, .15, .30, .45, .60, .75):
+        color = "rust" if tick == .15 else "rulegray"
+        graph.rule(x(0), y(tick), 292, .83 if tick == .15 else .5, color)
+        graph.text(19, y(tick), str(round(tick*100)), "r", "rust" if tick == .15 else "ink")
+    for tick in (0, .2, .4, .6, .8, 1):
+        graph.text(x(tick), 21, str(round(tick*100)) + r"\%")
+    graph.text(27, 142, r"\textbf{Completion gain in percentage points}", "l")
+    graph.text(173, 6, "Tasks with an added caller")
+    for control, color in (("unmanaged", "teal"), ("fresh", "ink")):
+        previous = None
+        for row in data["mixtures"]:
+            xi = x(row["share"]) + (-1.6 if control == "unmanaged" else 1.6)
+            estimate, lo, hi = [y(v) for v in row["differences"][control]]
+            if previous:
+                graph.connect(*previous, xi, estimate, color)
+            if hi-lo > .1:
+                graph.rule(xi-.35, lo, .7, hi-lo, color)
+                for yj in (lo,hi):
+                    graph.rule(xi-1.5, yj, 3, .6, color)
+            if control == "unmanaged":
+                graph.dot(xi,estimate,color)
+            else:
+                graph.rule(xi-1.85,estimate-1.85,3.7,3.7,color)
+            previous = xi, estimate
+        graph.text(330, previous[1], r"\textbf{vs. "+LABELS[control]+"}", "l", color)
+    graph.text(330, y(.15), "15-point criterion", "l", "rust")
+    graph.text(330, y(0), "vs. Fresh guard", "l")
+    return graph.tex()
+
+
 def generate(data, runtime):
     return {
         "components.tex":components_table(),
@@ -250,8 +289,67 @@ def generate(data, runtime):
         "timecaps.tex":serial_table(data),
         "effects.tex":effects(data),
         "budget.tex":budget_plot(data),
+        "workload.tex":workload_plot(data),
         "indexing.tex":index_table(runtime),
     }
+
+
+
+def orders_table():
+    order = json.loads((EVIDENCE / "order-summary.json").read_text())
+    require(order["n"] == 768 and order["primary"] == key(verify()), "rotation results")
+    output = []
+    for shift, label in ((0, "Original"), (1, "By one"), (2, "By two"),
+                         (3, "By three"), ("all", "Combined")):
+        group = order["groups"][f"all/all/{shift}"]
+        s = group["selective"]
+        d = group["paired"]["delta"]
+        output.append([label, s["passed"], group["unmanaged"]["passed"], s["retries"],
+                       "$"+signed(d[0])+"$", ci(d), s["n"]])
+    return rows(output)
+
+
+def task_table(tasks):
+    """Display the frozen ordering explicitly, including tasks with no improvement."""
+    trials, _, _, _ = validated()
+    result = io.StringIO()
+    writer = csv.writer(result, lineterminator="\n")
+    writer.writerow(["order", "repository", "revision", "package", "source_sha256", "files",
+                     "old", "new", "per_policy", *TEST_ARMS, "gain_over_unmanaged",
+                     "smol_gain", "qwen_gain"])
+    for i, task in enumerate(tasks, 1):
+        rows = [r for r in trials if r["task"] == task["key"]]
+        def passes(arm, family=None):
+            return sum(r["outcome"]["success"] for r in rows
+                       if r["arm"] == arm and (family is None or r["model"] == family))
+        writer.writerow([i, task["slug"], task["commit"], task["prefix"], task["digest"],
+                         task["files"], task["old"], task["new"], len(rows)//len(TEST_ARMS),
+                         *[passes(a) for a in TEST_ARMS],
+                         *[passes("selective", m)-passes("unmanaged", m)
+                           for m in (None,"SMOL","QWEN")]])
+    return result.getvalue()
+
+
+def package_rows(roster):
+    result = []
+    entries = list(csv.DictReader(io.StringIO(roster)))
+    require(len(entries) == 24, "roster size")
+    for r in entries:
+        name = r["repository"]
+        symbol = r["old"]
+        if (not re.fullmatch(r"[A-Za-z0-9.-]+/[A-Za-z0-9_.-]+", name)
+                or not re.fullmatch(r"[a-z_][a-z_0-9]*", symbol)):
+            raise ValueError("unsupported printed name")
+        source = "https://github.com/" + name + "/tree/" + r["revision"]
+        project = r"\href{" + source + "}{" + name.replace("_", r"\_") + "}"
+        code = r"\texttt{" + symbol.replace("_",r"\_") + "}"
+        result.append([project,code,*[r[k] for k in
+                                     ("files","unmanaged","selective","smol_gain","qwen_gain")]])
+    sums = [sum(int(r[k]) for r in entries)
+            for k in ("files","unmanaged","selective","smol_gain","qwen_gain")]
+    require(sums[2]-sums[1] == sums[3]+sums[4], "unpaired roster")
+    result.append([r"\midrule Total", "", *sums])
+    return rows(result)
 
 
 def create(check=False):
@@ -264,6 +362,9 @@ def create(check=False):
     times = index_measurements(tasks)
     windows = window_summary(json.loads((EVIDENCE / "windows.json").read_text()))
     outputs = {PAPER / name: value for name,value in generate(data,times).items()}
+    outputs[PAPER / "rotations.tex"] = orders_table()
+    outputs[EVIDENCE / "tasks.csv"] = task_table(tasks)
+    outputs[PAPER / "packages.tex"] = package_rows(outputs[EVIDENCE / "tasks.csv"])
     outputs[EVIDENCE / "index-summary.json"] = json.dumps(
         dict(index=times,windows=windows),sort_keys=True,indent=2) + "\n"
     for file, text in outputs.items():

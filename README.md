@@ -4,7 +4,7 @@ A local Python workspace for coding agents. Keep analysis helpers and
 values through context compaction and restarts. Check the inputs again
 before using an answer or committing a file edit.
 
-[Install](#install) · [Connect an agent](docs/agents.md) · [API and limits](docs/api.md) · [Study protocol](study/protocol.md) · [MIT license](LICENSE)
+[Install](#install) · [Connect an agent](docs/agents.md) · [API and limits](docs/api.md) · [Results](#when-did-refresh-help) · [Paper](output/pdf/saved-computations.pdf) · [MIT license](LICENSE)
 
 ![The original client and library keep their analyses. Only the arriving client needs a new parse.](docs/migration.svg)
 
@@ -93,13 +93,48 @@ automatically replays a write or a mutable operation. Use operating-system
 isolation for untrusted projects. Read the [trust boundary](SECURITY.md)
 before enabling edits.
 
-## Inspect the experiments
+## When did refresh help?
+
+With a ceiling of three decisions and 600 model tokens per task, selective refresh with
+an edit check passed **189/240** package-wide renames. Unmanaged persistence
+passed **131/240**. The paired gain was 24.2 percentage points, with a
+95% repository interval of 19.6 to 28.8. A fresh script that also rechecked
+indexed edits matched every selective outcome.
+
+| Condition | Unmanaged | Fresh script | Selective | Guarded fresh script |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged | 44/48 | 44/48 | 44/48 | 44/48 |
+| Unrelated note | 44/48 | 44/48 | 44/48 | 44/48 |
+| Caller added before lookup | 5/48 | 30/48 | 30/48 | 30/48 |
+| Caller added after lookup | 0/48 | 0/48 | 33/48 | 33/48 |
+| Cold start | 38/48 | 38/48 | 38/48 | 38/48 |
+
+All 58 additional completions involved a new caller. The selective policy
+paid for 43 retries and used 21.4 more tokens and 4.47 more estimated
+serial seconds per assignment than unmanaged persistence. Its tool time
+averaged 2.55 seconds less than the guarded fresh script on the test host.
+Fresh evidence could still lead to an unsafe edit. Literal replacement caused 46 submissions with unintended
+changes under selective and 26 under unmanaged.
 
 The [frozen comparison](https://github.com/nazeeh111/Fresh-State/commit/541ea98c42234990753583b7bcef007f0477bbee)
-pairs two model families across eight policies. [Pilot evidence](evidence/pilot)
-is kept apart from the test sample. The [additional experiments](study/supplements.md)
-cover upstream components, an adapted SWE-Shift case, actual file
-interventions and free-form coding requests. Their results have different
-denominators.
+uses 24 held-out package trees, two small local model families and eight
+policies. The models choose tools from a menu. SmolLM2 always chose the
+first option in the primary run. The main grader checks syntax and exact
+file contents. In separate behavior checks, 46 exact renames failed to
+import on one package revision. On eight additional open-generation tasks
+neither family reused a result or completed a repair.
+
+[Read the paper](output/pdf/saved-computations.pdf) · [LaTeX source archive](output/pdf/saved-computations-source.tar.gz) · [Inspect the evidence](evidence/README.md) · [Reproduce the study](study/README.md)
+
+Open [the offline explorer](evidence/explore.html) locally to compare
+paired decisions, costs and retries. From the checkout, verify the
+aggregates and figures without a model or third-party dependencies.
+
+```sh
+python3 -m study.reproduce --verify --skip-paper
+```
+
+Omit `--skip-paper` to rebuild the bundled article with pdfLaTeX and
+check its bytes against the published PDF using the same TeX toolchain.
 
 [Contribute a regression test](CONTRIBUTING.md) or inspect the [release checks](docs/validation.md).

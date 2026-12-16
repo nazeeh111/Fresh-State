@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\caption{Verified edits at the common ceiling. Each model contributes
+120 episodes per policy. The total denominator is 240. Brackets give the
+95\% repository bootstrap interval for completion in percent. No reuse
+counts episodes that consumed no previously saved Python value, even
+on a rejected attempt.}
+\label{tab:outcomes}
+\small
+\input{outcomes}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Policy & SmolLM2 & Qwen3 & Total & \% & Interval & No reuse & Retries\\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\input{effects}
+\caption{Selective minus unmanaged completion, paired by task. The model
+rows average across all five conditions. The condition rows give the two
+families equal weight. The intervals describe variation across repositories.}
+\label{fig:effects}
+\end{figure}

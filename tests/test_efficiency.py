@@ -2,7 +2,7 @@ from copy import deepcopy
 import unittest
 
 from study.analyze import Intervals
-from study.efficiency import decisions, draws, rollup, efficiency
+from study.efficiency import crossover, decisions, draws, rollup, efficiency
 from study.loop import TEST_ARMS
 
 
@@ -43,3 +43,14 @@ class Efficiency(unittest.TestCase):
         wrong["calls"][0]["ns"] = 0
         with self.assertRaises(ValueError):
             decisions([base, wrong])
+
+    def test_crossover(self):
+        # With constant costs 2 versus 1 and p_s=1, p_u=1-q the crossing is q=1/2.
+        self.assertAlmostEqual(crossover((1, 1, 2, 2), (1, 0, 1, 1)), .5)
+        self.assertEqual(crossover((1, 1, 1, 1), (1, .1, 1, 1)), 0)
+        self.assertIsNone(crossover((1, .4, 2, 2), (1, .6, 1, 1)))
+        # A quadratic can dip below parity in the middle with positive endpoints.
+        self.assertAlmostEqual(crossover((.75, .75, .1, 1.1),
+                                         (1, 0, .2, .2)), (0.9 + 0.61**.5)/2)
+        with self.assertRaises(ValueError):
+            crossover((1,1,0,1),(1,1,1,1))

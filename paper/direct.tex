@@ -1,0 +1,47 @@
+\subsection{What a lexical rename can break}
+
+In an exploratory replay with no new inference, we replaced the frozen
+task's callback with a direct import. We tested this
+dependency in six packages chosen for local execution with
+the standard library. In sqlparse, Click, h11, more-itertools, iniconfig
+and Loguru, we reran the five conditions with a new caller that imports
+the helper from its defining module whenever a caller is added. The
+caller forwards arguments and returns a contributor tag with the result.
+We checked that every model prompt, action, retry and token charge
+matched the corresponding primary episode. The main lexical grades
+also matched for all 480 episodes.
+
+After each submission a clean interpreter attempted to import the
+package, checked a public behavior and exercised the renamed helper.
+When the new caller was present, the test invoked the helper through
+that caller and required the tag. All six original packages with a
+direct caller passed the original-name probes. Each failed the
+renamed-definition check before editing, and each probe detected a
+deliberately damaged tag.
+
+Of 325 exact lexical successes, 46 failed to import. All 46 came from
+the same revision of more-itertools. The function
+\verb|iter_index| occurs as a string in the module's
+\href{https://github.com/more-itertools/more-itertools/blob/a54fa18cd4c8be04382216eb026ec686fda69e3d/more_itertools/recipes.py#L56}{export list}
+(\verb|__all__|). The required rename left strings untouched and broke the
+package's wildcard import. Changing just this one export in a separate
+reviewed repair restored the behavior check. That repair exceeds the
+lexical task and earns no credit in the experiment.
+
+Requiring both lexical and behavioral success gave selective and
+guarded fresh 42 of 60 each, compared with 28 of 60 for unmanaged.
+The selective gain was 23.3 points with a six-repository interval
+of 13.3 to 31.7. Both guarded policies had 49 lexical successes.
+The six packages were chosen for feasibility. The 46 failures
+demonstrate a single mechanism repeated across conditions and policies.
+
+\paragraph{A release regression check.}
+Following the experiment we added a read-only rename planner that
+preserves comments, flags existing target names and reports literal
+exports for review. On the 24 pinned packages a second process added
+a direct caller to each index. Every old edit was refused. The
+call index reused all 565 existing file analyses and parsed the 24
+new files. The planner separately tokenized the sources and proposed
+252 identifier changes in 63 files. Applied results matched independent
+lexical reconstruction. These are deterministic checks of the released
+tool, separate from the measured agent decisions.

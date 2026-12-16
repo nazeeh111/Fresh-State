@@ -1,0 +1,48 @@
+\section{Artifact availability and limits}
+
+The \href{https://github.com/nazeeh111/Fresh-State}{public artifact}
+contains an offline-installable Python package, a headless runner, MCP
+support, a deterministic migration and the experiment programs. The
+pre-test \href{https://github.com/nazeeh111/Fresh-State/tree/541ea98c42234990753583b7bcef007f0477bbee}{revision}
+pins the model-facing code and evidence for the pilot. The subsequent
+per-file index has a separate measurement. The repository records model
+hashes, selected source commits, prompt identifiers, action scores,
+logical charges, file digests, refusals and grades. Third-party model
+weights, target trees and evaluator archives are obtained separately.
+A source preview in a public decision record is represented by a hash
+and can be reconstructed from the pinned input.
+
+The main evidence is also available at the immutable
+\href{https://github.com/nazeeh111/Fresh-State/tree/784b10937aaee96667700a63687b91018fc1cda1/evidence}{primary data revision}.
+The additional runtime and direct-import results have their own
+\href{https://github.com/nazeeh111/Fresh-State/tree/98a0830848fb7ac212d779e7a553c885ff493412/evidence}{release}.
+A separate checkout reproduced the actions and grades for all
+1,920 primary episodes, with one public
+\href{https://github.com/nazeeh111/Fresh-State/blob/43f3f9866ae5b2ee3a0944d6eef7113e8ad58a50/evidence/replay.jsonl}{receipt}
+per assignment. The additional
+\href{https://github.com/nazeeh111/Fresh-State/tree/254e144a5b871e2073e3f853185088a6f30e7e47/evidence/order}{menu rotations},
+the component runs and the direct-import trajectories also passed
+separate action replays.
+The statistical tables and vector figures regenerate from the committed
+records without running a model. Replaying actions against original files
+additionally requires the public source revisions. A new inference run
+also requires the exact model files and a compatible native runner.
+Deterministic replay checks artifacts and bookkeeping. It supplies no new
+independent samples. Running the migration involves neither external
+services nor a model.
+
+From a checkout, \verb|python3 -m study.reproduce --verify --skip-paper|
+checks the analysis, tables, figures and offline explorer. With the same
+TeX Live 2026 installation, omitting the final flag also checks the
+source archive and PDF. The running example is available as
+\verb|fresh-state demo| after an offline install. The archive contains
+only the article and the LaTeX inputs it uses.
+
+The workspace is intended for trusted local analysis in a minimal checkout.
+Its language restrictions and private state directory do not constitute an
+operating-system sandbox. Checkpoints may contain source and derived values.
+Visible inputs must be authorized for the client. The implementation
+excludes hidden paths, symbolic links, multiple hard links, nonregular files
+and files exceeding 8 MiB. Digest equality establishes equality of the
+observed representation. It cannot account for omitted state, prove the
+meaning of a changed API, or validate unobserved external effects.

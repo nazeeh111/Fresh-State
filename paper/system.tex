@@ -1,0 +1,164 @@
+\section{Validation at lookup and at edit time}
+\label{sec:system}
+
+Consider an agent replacing \verb|old_rate| with \verb|new_rate|. It builds
+a call index and saves a helper for analyzing pricing data. Another
+developer adds a Python client in a new file. All the files in the
+original index still have their original hashes. A procedure that checks
+just those hashes will return the same list. An edit based on that list
+can leave the repository with a broken client, even if every edited file
+passes its local tests.
+
+At lookup, the agent should see any caller that has already arrived.
+A correct lookup can still be overtaken by a new file before the agent
+submits its patch. Figure~\ref{fig:timing} locates both
+failures. Checking only the final tree cannot tell us when an answer
+first became wrong.
+
+\begin{figure}[ht]
+\centering
+\input{timing}
+\caption{Two arrival times for the same new caller. In the second row,
+the agent has already received a current list when the caller arrives.
+A refusal creates another opportunity to act only if budget remains.}
+\label{fig:timing}
+\end{figure}
+
+\subsection{Observable state}
+
+We implemented a local Python workspace with a newline-delimited headless
+interface and a stdio Model Context Protocol server~\cite{mcp}. A client
+chooses a root directory and a session. It submits assignments, analysis
+functions and queries. A subsequent client can reconnect, obtain a compact
+inventory of names and revisions, and retrieve a value with the evidence
+for its use. The MCP server exposes file writes only when started with
+editing enabled. A client requesting an edit provides replacement contents,
+the expected hashes of existing targets and receipts for the bindings used
+to prepare them. Creating a file requires a claim that it is absent.
+
+Let \(F_t(p)\) be the bytes of visible path \(p\) at observation time
+\(t\), and \(G_t(q)\) the sorted set of file names matching pattern
+\(q\). A query records both kinds of observation as needed. If a glob
+returns no names, its empty set is still an input. A saved binding \(v\)
+has revision \(r_v\), a recipe kind, direct observations \(D_v\),
+and a set \(E_v\) of binding names and observed revisions. Each direct
+observation has a tagged key \(d\) and digest \(h\). With \(H\) denoting
+SHA-256 over bytes or a canonical encoding of the sorted names, the
+currentness predicate on a readable acyclic graph is
+\begin{equation}
+ C_t(v) =
+ \bigwedge_{(d,h)\in D_v} [H(d_t)=h]\ \land\
+ \bigwedge_{(u,r)\in E_v}\left([r_u=r]\land C_t(u)\right).
+ \label{eq:current}
+\end{equation}
+
+An observed mismatch is \emph{stale}. If a necessary check cannot be
+established, the result is \emph{unknown}. Examples include an inaccessible
+path, an opaque external result and a cyclic dependency. Unknown takes
+precedence over stale. A superseded value retained for inspection is
+\emph{historical} even if the current filesystem happens to match its
+former inputs. Unknown and historical evidence cannot authorize a current read or write.
+
+\paragraph{Conditional guarantee.}
+Assume that observations are stable for the duration of a check, digests
+do not collide, every mutation of reachable data advances the relevant
+revisions, and the recipe is deterministic given its recorded inputs.
+For a successfully checked pure binding, reevaluation then returns the
+same value. To see this, order the dependencies before their consumers.
+The direct observations agree by the first conjunction in
+Equation~\ref{eq:current}. For each binding read, the second conjunction
+supplies an unchanged revision and the induction hypothesis supplies the
+same input value. A first different control-flow decision would require
+a different prior observation, contradicting those equalities. The argument
+also covers a formerly empty search because membership is an observation.
+It does not cover identity-sensitive scalar comparisons, observations
+outside the tracked interface or an incoherent series of filesystem reads.
+
+\subsection{What survives a restart}
+
+The unit of persistence is a data graph. Scalars and finite, acyclic lists,
+dictionaries and tuples are encoded in JSON with references to shared
+containers. On restore, two names reaching the same nested list reach one
+new list. The workspace retains checked source for helper functions and
+imports. Loading a checkpoint only reconstructs data. A later call can
+materialize a helper under the analysis language. Its actual global reads
+are observed in the calling computation. A changed branch of a conditional
+can therefore drop a formerly relevant edge. Flat project-local modules are
+read from source and their import dependencies are tracked recursively.
+
+The engine evaluates an admitted subset of Python with restricted builtins,
+tracked file access and a small set of library operations. The subset excludes
+arbitrary package initialization, decorators and opaque module state. The
+system accepts explicit list and dictionary mutations at the top level.
+It finds every root reaching the mutated object and advances their revisions.
+It retains the inputs observed through the end of the operation. In
+particular, a generator passed to \verb|extend| may read a file only when
+the list consumes it. Capturing just the construction of the generator would
+lose that input. Mutated roots require an explicit new definition when their
+dependencies change. A saved external command result is opaque. No external
+command, mutation or file edit is implicitly rerun to restore a session.
+
+A private state directory in the project stores independent sessions and
+a bounded history of 64 superseded bindings. The serialized envelope binds
+a session to its name, canonical root, filesystem identity, schema and
+interpreter version. A checksum detects accidental damage. A fork has
+independent binding state and receipt identity but shares project files.
+The benchmark restores file bytes between branches. Copying Python state
+alone cannot undo a collaborator's edit.
+
+\subsection{From observation to action}
+
+On use, the engine checks the requested binding. Current data are reused.
+A stale pure expression is evaluated again, resolving dependencies on demand
+and recording a new read set. Unknown or stale manual state stops the
+operation. The engine checks observations again before returning a
+receipt. For a proposed edit based on a set of receipts \(R\), with
+expected target digests \(b_p\), its acceptance condition is
+\begin{equation}
+ A_t(R) =
+ \bigwedge_{(v,r)\in R} \left([r_v=r]\land C_t(v)\right)
+ \ \land\ \bigwedge_{p\in\mathrm{targets}} [H(F_t(p))=b_p].
+ \label{eq:edit}
+\end{equation}
+A distinguished absence marker handles file creation. The receipt also
+incorporates session identity. An existing target requires a tracked read.
+A refreshed value cannot authorize an old plan. An explicit edit advances
+expected contents and membership by its own planned writes only. Accepting
+a newly observed directory listing wholesale would also admit concurrent
+additions.
+
+The released JSONL and MCP clients, the call index and the explicit
+Python submission helper retire the session's edit tokens before writing.
+A redelivered request then fails even if a collaborator restored the
+original bytes. The lower-level synchronous API in the frozen study
+validates each explicit invocation independently. No comparison depends
+on a transport retry after a lost acknowledgement.
+
+The implementation locks cooperating clients, uses descriptor-relative file
+access and performs per-file replacement. It rechecks the input union before
+each write and again at the end. Direct writers need not take the lock.
+An external edit in the interval between the last check and rename can
+still race. A later conflict in a multi-file operation can leave earlier
+writes in place. A client must inspect the reported paths before replanning.
+Equations~\ref{eq:current} and~\ref{eq:edit} specify the evidence checked
+at observation points. They confer no transactional snapshot of a live
+filesystem.
+
+\subsection{Choosing a unit of reuse}
+
+The primary experiment saves a whole-package discovery query. To study
+the cost of that choice, a separate implementation stores the membership
+query and one syntax result per source file. The aggregate depends on every
+member, including files containing no call. An edited negative can become
+a positive. A newly matching path adds one new computation. Unchanged
+members can reuse their parsed results. One receipt covers the union so
+a client cannot accidentally submit just the files with positive hits.
+
+In the executable migration, a second process writes \verb|clients/b.py|
+after \verb|clients/a.py| has been indexed. Reopening the session rejects
+the earlier receipt, parses the new client and reuses the original client
+and library analyses. Token-aware replacement preserves the contributor's
+comment and discount. Both clients run, returning 9 and 23. A separate
+interpreter walks the syntax trees before and after migration and also
+recomputes an independent saved value of 12. This example tests the system
+contract separately from the question of which tool an agent will choose.

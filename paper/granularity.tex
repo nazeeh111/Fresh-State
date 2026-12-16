@@ -1,0 +1,77 @@
+\section{How much work should a saved result cover?}
+\label{sec:granularity}
+
+A whole-package answer can be cheap to check when the tree is stable and
+expensive to rebuild when one file appears. To measure that trade-off, we
+ran a separate syntax-indexing experiment on the same 24 package snapshots.
+A script in a new Python process and two managed queries locate direct and attribute
+calls to the selected name. The script walks the syntax tree independently.
+One managed query saves the entire map. The other stores a membership
+query and a result per file. We compare exact output digests on every
+request, including initial construction. The model experiment does not
+use this later file-level optimization.
+
+Each repetition starts in a fresh project. We build the index, request
+it unchanged, add documentation, add a Python file with no call, add a
+caller and then modify that caller. At each stage the engine order is
+permuted by a fixed hash. We time complete requests including validation
+and serialization. CPU measurements include the host process and its
+children. The measurements use three repetitions per repository and
+report medians within repository before aggregating. They do not charge
+model inference.
+
+\begin{table}[ht]
+\centering
+\caption{Median CPU milliseconds for a new process, a single managed map
+and per-file results. Parse counts are totals over packages for a single
+repetition. Ratio is the median within-package whole-map CPU time divided
+by file-level time. Faster counts packages where per-file results took
+less CPU than the managed map.}
+\label{tab:index}
+\small
+\setlength{\tabcolsep}{5pt}
+\input{indexing}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{CPU (ms)} & \multicolumn{2}{c}{Files parsed} &&\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Stage & Script & Whole & File & Whole & File & Ratio & Faster\\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a changed package with current files \(P\), let \(M\subseteq P\)
+be the new or invalidated files, \(p_i\) the parsing work for file \(i\)
+and \(v_{\mathrm{file}},v_{\mathrm{whole}}\) the remaining cost of the
+two layouts. When a whole-map invalidation triggers a complete parse,
+the file layout saves time under the additive model exactly when
+\begin{equation}
+  \sum_{i\in P\setminus M}p_i >
+      v_{\mathrm{file}}-v_{\mathrm{whole}}.
+  \label{eq:work}
+\end{equation}
+This accounting identity does not require all files to have the same
+cost. It also shows why the number of hits alone is an insufficient
+performance metric. On a current map neither scheme has to parse files,
+and reading bytes to verify their digests still costs time.
+
+Across 72 sequences, all 432 three-way comparisons returned identical
+answers. After adding a caller, the file layout parsed 24 files across
+24 packages, one per package, while the whole map parsed 613. Every
+package used less CPU with file-level state at this stage. The median
+within-package ratio was 7.13. The mean paired CPU reduction was 165.2 ms
+with a 95\% repository bootstrap interval of 102.6 to 241.7 ms.
+On initial construction the corresponding saving was only 1.4 ms
+with an interval of $[-3.9,6.5]$ ms. We would not choose a layout
+based on that initial difference.
+
+The wall-time measurements are specific to a heavily shared host.
+After the arrival of a caller, the medians were 3.82 seconds for the
+whole map and 0.27 seconds for file-level results. The CPU columns in
+Table~\ref{tab:index} reduce the influence of scheduling delays.
+The two implementations also differ in serialization and validation
+paths, as the timings on unchanged inputs illustrate. A speed advantage
+on repeated parsing cannot by itself establish a completion advantage
+in an agent making cheap substring searches.

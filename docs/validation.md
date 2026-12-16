@@ -39,6 +39,24 @@ unrelated edits, failed parses and deliberately incomplete trial matrices.
 The analysis checks use committed evidence and the study modules in this
 checkout. They need no live inference.
 
+## Distribution checks
+
+The wheel contains only the Python client, metadata and license. The
+source archive also contains the public study files, evidence and tests.
+Both use the release file list. Scratch directories and per-user archive
+ownership metadata are excluded. Build both in an empty directory with
+the following commands from the checkout.
+
+```sh
+mkdir -p dist
+python3 -c "import build_wheel as b; print(b.build_wheel('dist'), b.build_sdist('dist'))"
+```
+
+The source archive can be installed offline with
+`python3 -m pip install --no-index dist/fresh_state-0.1.0.tar.gz`
+in a fresh environment. Run the tests from its extracted top-level
+directory with the installed interpreter.
+
 ## Independent clients
 
 With Node.js and a local copy of the Model Context Protocol TypeScript SDK
@@ -56,6 +74,16 @@ the stale plan, and verifies the two edits on disk.
 
 ```sh
 .venv/bin/python -m study.repl_check .venv/bin/fresh-state
+```
+
+The [study guide](../study/README.md) documents the input setup for
+replaying the [planner checks](../evidence/planner.jsonl) and the
+[reviewed export repair](../evidence/export-check.json). With those
+sources available, run the following checks.
+
+```sh
+.venv/bin/python -m study.plan_check --replay
+.venv/bin/python -m study.export_check --verify
 ```
 
 The [public protocol](../study/protocol.md) defines how task completion

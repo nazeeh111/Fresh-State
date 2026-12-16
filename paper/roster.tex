@@ -1,0 +1,47 @@
+\appendix
+\section{Held-out package trees}
+\label{sec:packages}
+
+Table~\ref{tab:roster} gives the complete sample in the order selected
+by the frozen hash. Each project name links to the tested Git revision.
+The machine-readable task roster also includes package paths, source
+digests and individual policy counts. The two model columns show the
+net gains behind Equation~\ref{eq:effect}. They retain all failures and
+assignments with no reuse.
+
+\begin{table}[ht]
+\centering
+\caption{Primary assignments by repository. The file counts exclude additions. Unmanaged and Selective report verified edits out of ten each.
+The two rightmost columns show extra completions under selective out of
+five pairs per family. The identifiers are shown before the rename.}
+\label{tab:roster}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.19}
+\input{packages}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Project & Identifier & Files & Unmanaged & Selective & SmolLM2 & Qwen3 \\
+\midrule
+\reportrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Two ways a refusal helped in Click}
+
+Consider the late arrival for \verb|_split_opt| in Click. Both models
+inspected an example and prepared an edit covering three candidate
+paths. The writer then added a fourth. SmolLM2 had selected an
+identifier rename. The unmanaged client spent 249 tokens and submitted
+an incomplete edit. After a refusal, the selective client chose the
+same operation on all four paths and passed with 370 tokens. The
+unmanaged failure satisfies Equation~\ref{eq:harm}.
+
+Qwen3 initially selected literal replacement. Its unmanaged client
+failed with 234 tokens. Merely adding the fourth path would have
+corrupted the contributor's comment. After the refusal the model
+switched to the identifier operation and passed with 348 tokens.
+This second win depends on a different decision. Neither outcome
+requires persistent Python objects. The guarded fresh client followed
+the same two trajectories as selective.

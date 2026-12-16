@@ -1,0 +1,85 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=1.07in,right=1.07in,top=.94in,bottom=1.02in,footskip=27pt}
+\definecolor{teal}{RGB}{0,98,97}
+\definecolor{rust}{RGB}{162,66,30}
+\definecolor{ink}{RGB}{35,44,61}
+\definecolor{rulegray}{RGB}{202,208,213}
+\hypersetup{pdfauthor={},pdftitle={When should a coding agent recompute a saved answer?},
+pdfsubject={Paired evaluation of saved Python computations in changing repositories}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.84}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.75}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries When should a coding agent\\[3pt]
+recompute a saved answer?\par}
+\end{center}
+
+\begin{abstract}
+A saved analysis can be correct when a coding agent reads it and wrong
+when the agent applies an edit. We build a persistent Python workspace
+that checks dependencies, refreshes stale pure results and rechecks
+the evidence before writing. We compare eight policies in 24 held-out
+Python packages. Two small models select tools from a menu. One always
+chose the first option. The grader checks exact file contents and syntax
+after a lexical rename. Under the same ceiling of three decisions and
+600 tokens, selective refresh with an edit check passed 189 of 240
+tasks, compared with 131 for unmanaged persistence. The gain was 24.2
+percentage points (95\% repository interval 19.6 to 28.8). It cost
+21.4 more tokens and 4.47 more estimated serial seconds per task.
+All gains involved a new caller. A fresh script with an edit check
+passed exactly the same tasks as selective at the same model cost,
+using 2.55 more tool seconds per task on this host. Both guarded
+policies also caused more unintended changes when literal replacement
+reached additional files. Separate open-generation tasks showed no
+reuse or successful repairs. These results support rechecking indexed
+edits. Retention reduced tool cost without improving on the guarded
+script's completion rate.
+\end{abstract}
+
+\input{intro}
+\input{system}
+\input{method}
+\input{results}
+\input{granularity}
+\input{supplements}
+\input{related}
+\input{limits}
+
+\section{Conclusion}
+
+An agent can migrate every file it found and still leave a collaborator's
+new caller behind. In the paired experiment, a lookup check recovered
+early arrivals and an edit check created a chance to recover late ones.
+The guarded fresh script achieved the same completions. Saving checked
+computations reduced repeated work, especially for expensive file-level
+parsing. The useful policy depends on how often the tree changes, whether
+another turn fits and whether the requested operation itself preserves
+other work. A deployment should test those conditions on its own task
+stream and protect every route that can commit an edit.
+
+\input{reproduction}
+\clearpage
+\input{references}
+\clearpage
+\input{roster}
+
+\end{document}

@@ -1,4 +1,30 @@
 {
+  "exposure": {
+    "cells": {
+      "selective": {
+        "caller_s": 35.28601864488542,
+        "caller_success": 0.65625,
+        "other_s": 24.190412618104165,
+        "other_success": 0.875
+      },
+      "unmanaged": {
+        "caller_s": 25.548900389864585,
+        "caller_success": 0.052083333333333336,
+        "other_s": 23.228421150201388,
+        "other_success": 0.875
+      }
+    },
+    "serial_parity_share": [
+      0.10457696922914295,
+      0.04552723388293454,
+      0.26690448521340115
+    ],
+    "useful_gain_share": [
+      0.2482758620689655,
+      0.20869565217391303,
+      0.30638297872340425
+    ]
+  },
   "freeze": "95677210abc250b76e9b46f518a767e8f315fb9bdf40d961c4fa94641e20570c",
   "groups": {
     "QWEN": {
