@@ -126,12 +126,16 @@ dynamic dispatch or prove that an identifier belongs to a particular import.
 
 Import one name per statement. Local imports are flat Python files at the
 project root, rebuilt from checked source within the same restricted language.
-Mutable module globals are rejected. Bind mutable data in the session so all references share its snapshot. The pure module subset includes math, statistics, re and json. Calls, helpers,
+Mutable module globals are rejected. Bind mutable data in the session so all
+references share its snapshot. The pure module subset includes math,
+statistics, re and json. Calls, helpers,
 imports and nested file reads are observed as they run. Mutable lists and
 dictionaries share identity across snapshots. Mutate at the top level with
 methods such as append or update, or assign a subscript. A mutation marks all
 overlapping roots manual. Changed upstream evidence then requires an explicit
-new definition. Self-reference, arbitrary modules, hidden attributes, effects
+new definition. Use equality for data. Scalar interning, function addresses
+and other interpreter-specific identities are outside the freshness contract.
+Self-reference, arbitrary modules, hidden attributes, effects
 and cyclic values are unsupported. Use external tools separately and record
 their results as unknown when their inputs cannot be established.
 
