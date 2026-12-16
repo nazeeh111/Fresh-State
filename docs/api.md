@@ -61,7 +61,13 @@ reason without returning an old value as though it were current.
 Use functions without annotations, defaults or decorators, conditionals,
 for loops, comprehensions, ordinary arithmetic, strings and containers.
 Persist scalars, lists, tuples and dictionaries. The wire representation uses
-JSON, so prefer string keys and lists for interoperable results. `read(path)`
+JSON. Tuples are encoded as `{"$python":"tuple","items":[...]}`. Dictionaries
+with non-string keys or a literal `$python` key become
+`{"$python":"dict","items":[[key,value],...]}`. Nonfinite expression results
+have a `$python` tag of `float` and a string `value`. Only finite floats
+persist. Native Python retains the original types. JSONL and MCP compact
+responses report direct input and dependency counts and up to three reasons
+per binding. Use inspect for the full list. `read(path)`
 decodes UTF-8. `open(path)` returns an in-memory read stream. `glob(pattern)`
 returns sorted relative files, including recursive ** matches. `call_lines`
 uses Python syntax to locate calls by name or attribute. It does not resolve

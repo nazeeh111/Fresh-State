@@ -5,6 +5,7 @@ import sys
 
 from . import Workspace
 from .demo import demo
+from .wire import response
 
 
 def handle(workspace, line):
@@ -13,13 +14,14 @@ def handle(workspace, line):
         if not isinstance(request, dict):
             raise ValueError("expected a JSON object")
         result = workspace.request(**request)
-        return {"ok": True, "result": result}
+        return {"ok": True, "result": response(request["op"], result)}
     except Exception as exc:
         return {"ok": False, "error": type(exc).__name__, "detail": str(exc)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version="fresh-state 0.1.0")
     parser.add_argument("mode", choices=["demo", "serve", "request", "mcp"], default="serve", nargs="?")
     parser.add_argument("--root", default=".")
     parser.add_argument("--session", default="main")

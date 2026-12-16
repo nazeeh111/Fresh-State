@@ -1,6 +1,8 @@
 """Minimal, synchronous Model Context Protocol server over stdio."""
 import json
 
+from .wire import response
+
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 STRING = {"type": "string"}
 BOOL = {"type": "boolean"}
@@ -86,7 +88,7 @@ class Server:
                     return error(rid, -32602, "Invalid argument type")
             try:
                 value = self.workspace.request(name[6:], **fields)
-                text = json.dumps(value, allow_nan=False)
+                text = json.dumps(response(name[6:], value), allow_nan=False)
                 failed = False
             except Exception as exc:
                 text = json.dumps(dict(error=type(exc).__name__, detail=str(exc)))
