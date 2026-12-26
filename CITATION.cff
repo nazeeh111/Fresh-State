@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Fresh-State"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Fresh-State"
+version: "0.1.0"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25341647"
+    description: "Zenodo version DOI: When should a coding agent recompute a saved answer?"
+  - type: doi
+    value: "10.5281/zenodo.25341646"
+    description: "Zenodo concept DOI: When should a coding agent recompute a saved answer?"
